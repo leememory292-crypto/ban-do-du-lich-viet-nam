@@ -1,12 +1,10 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="vi" lang="vi">
+<!DOCTYPE html>
+<html lang="vi">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Bản đồ Bản đồ du lịch Ninh Bình</title>
-<style type="text/css">
-/*<![CDATA[*/
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bản đồ du lịch Ninh Bình</title>
+<style>
 /* required styles */
 
 .leaflet-pane,
@@ -668,118 +666,261 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		print-color-adjust: exact;
 		}
 	}
-html,body{margin:0;padding:0;height:100%;font-family:Arial,Helvetica,sans-serif;}
-#wrap{display:flex;height:100vh;}
-#panel{width:330px;min-width:330px;background:#fff;border-right:1px solid #ddd;display:flex;flex-direction:column;z-index:1000;}
-#panel h2{margin:0;padding:12px 14px;background:#1F6F3B;color:#fff;font-size:16px;}
-#panel .sub{padding:8px 14px;font-size:12px;color:#555;border-bottom:1px solid #eee;}
-#search{margin:10px 14px 4px;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:14px;}
-#filters{display:flex;gap:6px;padding:8px 14px;flex-wrap:wrap;}
-#filters button{flex:1;padding:7px 4px;border:1px solid #1F6F3B;background:#fff;color:#1F6F3B;border-radius:6px;font-size:13px;cursor:pointer;white-space:nowrap;}
-#filters button.active{background:#1F6F3B;color:#fff;}
-#list{flex:1;overflow-y:auto;padding:0 0 10px;}
-.item{padding:9px 14px;border-bottom:1px solid #f0f0f0;cursor:pointer;}
-.item:hover{background:#f4f9f5;}
-.item .t{font-weight:bold;font-size:14px;}
-.item .a{font-size:12px;color:#666;margin-top:2px;}
-.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;color:#fff;margin-right:6px;}
-.badge.nh{background:#e67e22;} .badge.ks{background:#2980b9;} .badge.dl{background:#27ae60;} .badge.cf{background:#8e5a2b;} .badge.xx{background:#7f8c8d;}
+
+
+:root{
+  --primary:#145c36;
+  --primary-dark:#0e4628;
+  --primary-soft:#e8f5ee;
+  --bg:#f5f8f6;
+  --surface:#ffffff;
+  --border:#d5e2da;
+  --text:#112218;
+  --muted:#475569;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;height:100%;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);}
+#wrap{display:flex;height:100vh;width:100vw;overflow:hidden;}
+#panel{width:370px;min-width:350px;background:var(--surface);border-right:1.5px solid var(--border);display:flex;flex-direction:column;z-index:1000;box-shadow:2px 0 12px rgba(0,0,0,.08);}
+.panel-header{background:linear-gradient(135deg,#0f4c2c,#196b3f);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;}
+.back-btn{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.35);white-space:nowrap;transition:background .15s;}
+.back-btn:hover{background:rgba(255,255,255,.3);}
+.panel-title{margin:0;font-size:17px;font-weight:800;line-height:1.25;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#togglePanelBtn{display:none;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.sub-bar{padding:8px 14px;font-size:13px;font-weight:600;color:var(--muted);border-bottom:1px solid #e6eee9;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f8fbf9;}
+.tool-btns{display:flex;gap:6px;}
+.tool-btn{border:1.5px solid var(--primary);background:#fff;color:var(--primary);border-radius:7px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.tool-btn:hover,.tool-btn.active{background:var(--primary);color:#fff;}
+.search-box{position:relative;margin:10px 14px 6px;}
+#search{width:100%;padding:11px 36px 11px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:15px;color:var(--text);outline:none;}
+#search:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(20,92,54,.15);}
+#clearSearch{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:none;border-radius:50%;background:#e2e8f0;color:#1e293b;font-size:16px;font-weight:700;cursor:pointer;display:none;align-items:center;justify-content:center;}
+#filters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 14px 10px;border-bottom:1px solid #e6eee9;}
+#filters button{padding:9px 4px;border:1.5px solid var(--primary);background:#fff;color:var(--primary);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s;}
+#filters button:hover{background:var(--primary-soft);}
+#filters button.active{background:var(--primary);color:#fff;}
+#list{flex:1;overflow-y:auto;padding:4px 0 14px;}
+.item{padding:11px 14px;border-bottom:1px solid #edf2ef;cursor:pointer;transition:background .12s;}
+.item:hover{background:#f0f9f4;}
+.item.selected{background:#e4f3ea;border-left:4px solid var(--primary);padding-left:10px;}
+.item-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px;}
+.item .t{font-weight:700;font-size:15px;color:#0f291a;line-height:1.35;}
+.item .a{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.4;}
+.dist-tag{font-size:12px;font-weight:700;color:#0369a1;background:#e0f2fe;padding:2px 7px;border-radius:999px;white-space:nowrap;}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;margin-right:6px;}
+.badge.nh{background:#d97706;}
+.badge.ks{background:#1d4ed8;}
+.badge.dl{background:#15803d;}
+.badge.cf{background:#7c2d12;}
+.badge.gx{background:#b91c1c;}
+.badge.xx{background:#475569;}
 #map{flex:1;height:100vh;}
-.poi-icon{font-size:22px;text-align:center;line-height:30px;width:30px;height:30px;background:#fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.4);}
-.leaflet-popup-content{font-size:13px;line-height:1.5;min-width:230px;}
-.leaflet-popup-content h3{margin:0 0 6px;font-size:15px;}
-.btns{margin-top:8px;}
-.btns a{display:inline-block;margin:3px 6px 0 0;padding:7px 12px;border-radius:6px;text-decoration:none;font-size:13px;color:#fff;}
-.btns a.gm{background:#1a73e8;} .btns a.dir{background:#1F6F3B;} .btns a.tel{background:#e67e22;}
+.poi-icon{font-size:20px;text-align:center;line-height:32px;width:32px;height:32px;background:#fff;border:2px solid #145c36;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.35);}
+.user-dot{width:16px;height:16px;background:#2563eb;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 6px rgba(37,99,235,.28);}
+.leaflet-popup-content{font-size:14px;line-height:1.55;min-width:250px;max-width:300px;}
+.leaflet-popup-content h3{margin:0 0 6px;font-size:16px;color:#0f291a;}
+.popup-row{margin:4px 0;color:#1e293b;}
+.btns{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;}
+.btns a{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700;color:#fff;}
+.btns a.gm{background:#1a73e8;}
+.btns a.dir{background:#145c36;}
+.btns a.tel{background:#c2410c;}
+.empty-msg{padding:24px 16px;text-align:center;color:var(--muted);font-size:14px;}
 @media (max-width:760px){
   #wrap{flex-direction:column;}
-  #panel{width:100%;min-width:0;max-height:42vh;border-right:none;border-bottom:1px solid #ddd;}
-  #map{height:58vh;}
+  #panel{width:100%;min-width:0;max-height:46vh;border-right:none;border-bottom:1.5px solid var(--border);}
+  #panel.collapsed{max-height:none;height:auto;}
+  #panel.collapsed .sub-bar,
+  #panel.collapsed .search-box,
+  #panel.collapsed #filters,
+  #panel.collapsed #list{display:none;}
+  #togglePanelBtn{display:inline-block;}
+  #map{flex:1;height:54vh;}
+  #panel.collapsed + #map{height:calc(100vh - 58px);}
 }
-/*]]>*/
+
 </style>
 </head>
 <body>
 <div id="wrap">
   <div id="panel">
-    <h2>🗺️ Bản đồ du lịch Ninh Bình</h2>
-    <div class="sub" id="count"></div>
-    <input id="search" type="text" placeholder="Tìm tên, địa chỉ..." />
+    <div class="panel-header">
+      <a class="back-btn" href="index.html" title="Quay về danh sách 34 tỉnh/thành">← 34 Tỉnh</a>
+      <h2 class="panel-title">Bản đồ du lịch Ninh Bình</h2>
+      <button id="togglePanelBtn" type="button">✕ Thu gọn</button>
+    </div>
+    <div class="sub-bar">
+      <span id="count"></span>
+      <div class="tool-btns">
+        <button id="gpsBtn" class="tool-btn" type="button" title="Định vị và sắp xếp điểm gần bạn nhất">📍 Gần tôi</button>
+        <button id="fitBtn" class="tool-btn" type="button" title="Xem toàn bộ bản đồ tỉnh">🎯 Toàn tỉnh</button>
+      </div>
+    </div>
+    <div class="search-box">
+      <input id="search" type="search" autocomplete="off" placeholder="Tìm tên quán, địa chỉ (có/không dấu)..." />
+      <button id="clearSearch" type="button" title="Xóa">&times;</button>
+    </div>
     <div id="filters">
-      <button data-f="all" class="active">Tất cả</button>
-      <button data-f="Nhà hàng">🍽️ Ăn</button>
-      <button data-f="Cà phê">☕ Cafe</button>
-      <button data-f="Khách sạn">🏨 Ở</button>
-      <button data-f="Gọi xe">🚕 Gọi xe</button>
-      <button data-f="Điểm du lịch">🏞️ Chơi</button>
+      <button data-f="all" class="active" type="button">Tất cả</button>
+      <button data-f="Nhà hàng" type="button">🍽️ Ăn</button>
+      <button data-f="Khách sạn" type="button">🏨 Ở</button>
+      <button data-f="Cà phê" type="button">☕ Cafe</button>
+      <button data-f="Gọi xe" type="button">🚕 Gọi xe</button>
+      <button data-f="Điểm du lịch" type="button">🏞️ Chơi</button>
     </div>
     <div id="list"></div>
   </div>
   <div id="map"></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="text/javascript">
+<script>
 
-//<![CDATA[
 var DATA = [{"loai": "Nhà hàng", "ten": "Nhà hàng Thăng Long", "dia_chi": "Tràng An, thôn Chi Phong, xã Trường Yên, Hoa Lư, tỉnh Ninh Bình", "lat": 20.28965, "lon": 105.88917, "gio": "07:00–22:30", "dienthoai": "0975 155 458", "gia": "150.000–400.000đ/người", "mota": "Quán dê núi lâu đời gần Tràng An và Bái Đính; dê tái chanh, dê nướng tảng, dê xào lăn ăn kèm cơm cháy giòn."}, {"loai": "Nhà hàng", "ten": "Nhà hàng Quốc Quân", "dia_chi": "Thôn Tràng An, xã Trường Yên, Hoa Lư, tỉnh Ninh Bình", "lat": 20.27436, "lon": 105.91252, "gio": "07:00–22:00", "dienthoai": "", "gia": "180.000–300.000đ/người", "mota": "Chuyên dê núi thả đồi: dê nướng tảng, dê tái chanh, cơm cháy; nằm trên tuyến Tràng An – Bái Đính."}, {"loai": "Nhà hàng", "ten": "Nhà hàng Dũng phố núi", "dia_chi": "Đường Tràng An, xã Ninh Xuân, Hoa Lư, tỉnh Ninh Bình", "lat": 20.25044, "lon": 105.92964, "gio": "09:00–22:00", "dienthoai": "0979 663 560", "gia": "150.000–350.000đ/người", "mota": "Gần khu sinh thái Tràng An; nổi tiếng món sốt dê, dê nướng tảng và cơm cháy, không gian mở hòa thiên nhiên."}, {"loai": "Nhà hàng", "ten": "Nhà hàng Kim Đa", "dia_chi": "Quảng Trường 2, làng Kim Đa, TP. Hoa Lư, tỉnh Ninh Bình", "lat": 20.27615, "lon": 105.96771, "gio": "08:00–23:00", "dienthoai": "0303 891 968", "gia": "150.000–330.000đ/người", "mota": "Kiến trúc nhà sàn dân dã; dê né, tiết canh dê, lợn mường, giữ cách chế biến đặc sản truyền thống."}, {"loai": "Nhà hàng", "ten": "Nhà hàng Đức Dê", "dia_chi": "446 đường Nguyễn Huệ, TP. Hoa Lư, tỉnh Ninh Bình", "lat": 20.24473, "lon": 105.97291, "gio": "", "dienthoai": "", "gia": "100.000–300.000đ", "mota": "Quán dê núi ngay trung tâm TP. Hoa Lư; dê tái chanh, lẩu dê, giá bình dân."}, {"loai": "Nhà hàng", "ten": "Nhà hàng Sen Tràng An", "dia_chi": "62 Ngõ 70 Phạm Văn Nghị, TP. Hoa Lư, tỉnh Ninh Bình", "lat": 20.26333, "lon": 105.97829, "gio": "09:00–22:00", "dienthoai": "", "gia": "200.000–300.000đ/người", "mota": "Không gian thanh lịch hòa thiên nhiên; thực đơn Việt–Âu với dê núi, cơm cháy, hải sản và đồ rừng."}, {"loai": "Nhà hàng", "ten": "Nhà hàng dê núi Hoàng Giang", "dia_chi": "Núi Hang Cá, xã Trường Yên, Hoa Lư, tỉnh Ninh Bình", "lat": 20.2928, "lon": 105.89352, "gio": "", "dienthoai": "", "gia": "200.000–400.000đ", "mota": "Nằm trong khu du lịch sinh thái; thịt dê lấy trực tiếp tại hộ nuôi trong vùng, phòng ăn sức chứa lớn."}, {"loai": "Nhà hàng", "ten": "Nhà hàng Trường An", "dia_chi": "Km số 7, Quốc lộ 1A, thị trấn Thiên Tôn, Hoa Lư, tỉnh Ninh Bình", "lat": 20.2939, "lon": 105.9555, "gio": "", "dienthoai": "0914 274 333", "gia": "", "mota": "Cửa ngõ cố đô Hoa Lư; dê núi, cơm cháy và đặc biệt có cá hồi, cá tầm tươi sống đưa từ Sapa."}, {"loai": "Nhà hàng", "ten": "Nhà hàng Tam Chúc", "dia_chi": "Chân dốc núi Sẻ, thôn Do Lễ, xã Liên Sơn, Kim Bảng, tỉnh Ninh Bình", "lat": 20.57146, "lon": 105.84502, "gio": "", "dienthoai": "0389 923 745", "gia": "", "mota": "Gần chùa Tam Chúc; dê núi Kim Bảng, lợn bản, gà đồi Ba Sao, có khu vui chơi cho trẻ em."}, {"loai": "Nhà hàng", "ten": "Nhà hàng Sen Tam Chúc", "dia_chi": "Đối diện UBND xã Thanh Sơn, Kim Bảng, tỉnh Ninh Bình", "lat": 20.55287, "lon": 105.88806, "gio": "", "dienthoai": "0901 358 989", "gia": "", "mota": "Sức chứa trên 2000 khách, khuôn viên rộng; dê núi, lợn rang, cá và các đặc sản dân dã Hà Nam."}, {"loai": "Nhà hàng", "ten": "Nhà hàng Tam Chúc Ba Sao", "dia_chi": "KM14, quốc lộ 21A, thị trấn Ba Sao, Kim Bảng, tỉnh Ninh Bình (cách chùa Tam Chúc khoảng 800m)", "lat": 20.55287, "lon": 105.79584, "gio": "", "dienthoai": "0968 127 075", "gia": "", "mota": "Cách chùa Tam Chúc 800m; cơm Việt, đặc sản dân tộc, lẩu, có khu vực cà phê riêng."}, {"loai": "Nhà hàng", "ten": "Nhà hàng Gia Đình", "dia_chi": "Quốc lộ 21A, xóm 16, xã Khả Phong, Kim Bảng, tỉnh Ninh Bình (cách chùa Tam Chúc khoảng 50m)", "lat": 20.56938, "lon": 105.82662, "gio": "", "dienthoai": "0973 554 707", "gia": "", "mota": "Ngay cổng chùa Tam Chúc; lẩu cá, dê, bò, gà và cơm bình dân, sân đỗ xe rộng, nhận khách đoàn."}, {"loai": "Nhà hàng", "ten": "Phở Sinh", "dia_chi": "Phố Nguyễn Du, TP. Nam Định, tỉnh Ninh Bình", "lat": 20.43273, "lon": 106.18155, "gio": "", "dienthoai": "", "gia": "", "mota": "Quán phở bò được nhắc tên trong các food tour Nam Định."}, {"loai": "Nhà hàng", "ten": "Phở Đán", "dia_chi": "117 phố Bắc Ninh, TP. Nam Định, tỉnh Ninh Bình", "lat": 20.42861, "lon": 106.17887, "gio": "", "dienthoai": "", "gia": "", "mota": "Quán phở bò gia truyền nức tiếng thành Nam."}, {"loai": "Nhà hàng", "ten": "Phở cụ Tặng", "dia_chi": "23 phố Hàng Tiện, TP. Nam Định, tỉnh Ninh Bình", "lat": 20.4298, "lon": 106.1749, "gio": "16:00–21:00", "dienthoai": "", "gia": "", "mota": "Quán phở tồn tại mấy chục năm; nổi tiếng phở bò áp chảo và phở sốt vang gia truyền."}, {"loai": "Cà phê", "ten": "Mây Café & Bakery", "dia_chi": "2 Lê Hồng Phong, TP. Hoa Lư, tỉnh Ninh Bình", "lat": 20.25747, "lon": 105.97264, "gio": "T2: 13:00–22:00; T3–CN: 07:00–22:00", "dienthoai": "0989 175 331", "gia": "45.000–70.000đ", "mota": "Trong khuôn viên khách sạn Tràng An; kiến trúc mái vòm cong đậm chất Bắc Bộ, có bánh ngọt ăn kèm."}, {"loai": "Cà phê", "ten": "One Day Coffee & Homestay", "dia_chi": "19 Tràng An 2, TP. Hoa Lư, tỉnh Ninh Bình (gần phố cổ Hoa Lư)", "lat": 20.26553, "lon": 105.96868, "gio": "08:00–22:30", "dienthoai": "0978 870 686", "gia": "30.000–60.000đ", "mota": "Tông be–trắng hiện đại, gần phố cổ Hoa Lư và hồ Kỳ Lân; nhiều góc sống ảo, kết hợp homestay."}, {"loai": "Cà phê", "ten": "HELI Coffee", "dia_chi": "Tầng 6, số 40 đường Tràng An, TP. Hoa Lư, tỉnh Ninh Bình", "lat": 20.26402, "lon": 105.96422, "gio": "16:00–23:00", "dienthoai": "0522 095 555", "gia": "", "mota": "View trên cao tầng 6 nhìn toàn cảnh TP. Hoa Lư, đặc biệt đẹp khi thành phố lên đèn buổi tối."}, {"loai": "Cà phê", "ten": "COCO.A Cafe", "dia_chi": "06 Tam Cốc, Ninh Thắng, Hoa Lư, tỉnh Ninh Bình", "lat": 20.21682, "lon": 105.94144, "gio": "07:00–22:00", "dienthoai": "", "gia": "20.000–50.000đ", "mota": "Giữa khung cảnh Tam Cốc; tường trắng, cửa kính, nội thất gỗ mây, vừa chill vừa có background check-in."}, {"loai": "Cà phê", "ten": "Wind Coffee", "dia_chi": "Đường 477, xã Gia Lập, Gia Viễn, tỉnh Ninh Bình", "lat": 20.34133, "lon": 105.89588, "gio": "10:00–23:30", "dienthoai": "0979 941 411", "gia": "", "mota": "Được liệt kê trong các bảng xếp hạng quán cà phê view đẹp tại Ninh Bình."}, {"loai": "Cà phê", "ten": "New Moon Coffee", "dia_chi": "145 Lê Hồng Phong, TP. Nam Định, tỉnh Ninh Bình", "lat": 20.4304, "lon": 106.18318, "gio": "", "dienthoai": "", "gia": "", "mota": "View ra hồ Vị Xuyên thơ mộng; kiến trúc độc đáo, trẻ trung, có chương trình ca nhạc."}, {"loai": "Cà phê", "ten": "SKY18 Coffee & Tea", "dia_chi": "Tầng 26, tòa nhà Nam Định Tower, 91 Điện Biên, TP. Nam Định, tỉnh Ninh Bình", "lat": 20.42915, "lon": 106.16668, "gio": "08:00–22:00", "dienthoai": "", "gia": "20.000–45.000đ", "mota": "Quán cà phê cao nhất thành phố Nam Định; ngắm toàn cảnh thành phố từ tầng 26."}, {"loai": "Cà phê", "ten": "Green Coffee Hà Nam", "dia_chi": "226 Trường Chinh, TP. Phủ Lý, tỉnh Ninh Bình", "lat": 20.5348, "lon": 105.916, "gio": "07:00–23:00", "dienthoai": "0566 879 999", "gia": "", "mota": "Không gian xanh gần chùa Bầu, TP. Phủ Lý; ban đêm rực rỡ như lâu đài đèn, menu matcha–trà–bánh đa dạng."}, {"loai": "Khách sạn", "ten": "Ninh Bình Legend Hotel", "dia_chi": "177 Lê Thái Tổ, TP. Hoa Lư, tỉnh Ninh Bình", "lat": 20.2743, "lon": 105.95821, "gio": "Lễ tân 24/7", "dienthoai": "", "gia": "Từ 1.587.000đ/đêm", "mota": "Khách sạn 5 sao gần trung tâm TP. Hoa Lư, cách Tràng An khoảng 2,5km."}, {"loai": "Khách sạn", "ten": "Emeralda Resort Ninh Bình", "dia_chi": "Khu bảo tồn Vân Long, xã Gia Vân, tỉnh Ninh Bình", "lat": 20.35831, "lon": 105.8792, "gio": "Lễ tân 24/7", "dienthoai": "", "gia": "Từ 2.800.000đ/đêm", "mota": "Resort 5 sao phong cách làng quê Bắc Bộ, nằm cạnh đầm Vân Long."}, {"loai": "Khách sạn", "ten": "Tam Coc Garden Resort", "dia_chi": "Thôn Hải Nham, xã Ninh Hải, TP. Hoa Lư, tỉnh Ninh Bình", "lat": 20.21188, "lon": 105.90849, "gio": "Lễ tân 24/7", "dienthoai": "", "gia": "Từ 5.300.000đ/đêm", "mota": "Resort cao cấp giữa cánh đồng lúa Tam Cốc, biệt thự riêng view núi."}, {"loai": "Khách sạn", "ten": "Ninh Binh Hidden Charm Hotel & Resort", "dia_chi": "Số 9, Trung tâm du lịch Tam Cốc – Bích Động, TP. Hoa Lư, tỉnh Ninh Bình", "lat": 20.21739, "lon": 105.94265, "gio": "Lễ tân 24/7", "dienthoai": "0935 247 066", "gia": "Từ 2.000.000đ/đêm", "mota": "Khách sạn 5 sao 98 phòng phong cách châu Âu – Việt tại Tam Cốc, có bể bơi và spa."}, {"loai": "Khách sạn", "ten": "Aravinda Resort Ninh Bình", "dia_chi": "Thôn Hải Nham, xã Ninh Hải, TP. Hoa Lư, tỉnh Ninh Bình", "lat": 20.21192, "lon": 105.90437, "gio": "Lễ tân 24/7", "dienthoai": "", "gia": "Từ 4.300.000đ/đêm", "mota": "Resort cao cấp tại Tam Cốc, yên tĩnh giữa thiên nhiên non nước."}, {"loai": "Khách sạn", "ten": "Tam Cốc Rice Fields Resort", "dia_chi": "Thôn Hải Nham, xã Ninh Hải, TP. Hoa Lư, tỉnh Ninh Bình", "lat": 20.21362, "lon": 105.90792, "gio": "Lễ tân 24/7", "dienthoai": "", "gia": "Từ 880.000đ/đêm", "mota": "Resort tầm trung view ruộng lúa Tam Cốc, giá tốt."}, {"loai": "Khách sạn", "ten": "Khách Xá Tam Chúc", "dia_chi": "Khu du lịch Tam Chúc, phường Tam Chúc, tỉnh Ninh Bình", "lat": 20.55294, "lon": 105.79374, "gio": "Nhận phòng 14:00 – trả phòng 12:00", "dienthoai": "0931 666 900", "gia": "720.000–1.245.000đ/đêm", "mota": "Khách sạn 3 sao trong khuôn viên chùa Tam Chúc, hơn 160 phòng, cách chùa 280m."}, {"loai": "Khách sạn", "ten": "ĐTT Galaxy Tam Chúc", "dia_chi": "Tổ 2, phường Tam Chúc, tỉnh Ninh Bình", "lat": 20.54958, "lon": 105.81418, "gio": "Lễ tân 24/7", "dienthoai": "0226 2222 368 / 082 3333 402", "gia": "Từ 500.000đ/đêm", "mota": "Khách sạn 3 sao cách chùa Tam Chúc khoảng 1,5km, có nhà hàng và quán cà phê tầng thượng."}, {"loai": "Khách sạn", "ten": "Melia Vinpearl Phủ Lý", "dia_chi": "60 Biên Hòa, TP. Phủ Lý, tỉnh Ninh Bình", "lat": 20.54352, "lon": 105.91729, "gio": "Lễ tân 24/7", "dienthoai": "", "gia": "Từ 1.069.324đ/đêm", "mota": "Khách sạn 5 sao tiêu chuẩn quốc tế, cách chùa Tam Chúc khoảng 15km."}, {"loai": "Khách sạn", "ten": "Nam Cường Nam Định", "dia_chi": "538 Trần Hưng Đạo, phường Lộc Vượng, TP. Nam Định, tỉnh Ninh Bình", "lat": 20.43406, "lon": 106.16678, "gio": "Lễ tân 24/7", "dienthoai": "", "gia": "Từ 1.798.942đ/đêm", "mota": "Khách sạn 4 sao quốc tế lớn nhất TP. Nam Định, phong cách tân cổ điển, có nhà hàng, bar và bể bơi."}, {"loai": "Khách sạn", "ten": "Luxury Nam Định", "dia_chi": "46 Thái Bình, TP. Nam Định, tỉnh Ninh Bình", "lat": 20.44039, "lon": 106.18855, "gio": "Lễ tân 24/7", "dienthoai": "091 281 20 65", "gia": "", "mota": "Khách sạn sang trọng tại Nam Định, phòng đầy đủ tiện nghi, có spa và hồ bơi."}, {"loai": "Khách sạn", "ten": "Sơn Nam", "dia_chi": "26 Lê Hồng Phong, TP. Nam Định, tỉnh Ninh Bình", "lat": 20.42921, "lon": 106.18134, "gio": "Lễ tân 24/7", "dienthoai": "0228 3645 617", "gia": "", "mota": "Khách sạn 3 sao yên tĩnh gần hồ Vị Xuyên, phong cách châu Âu."}, {"loai": "Gọi xe", "ten": "Taxi Mai Linh Ninh Bình", "dia_chi": "QL1A, đường 30/6, Phúc Trì, phường Nam Thành, TP. Hoa Lư, tỉnh Ninh Bình", "lat": 20.25517, "lon": 105.97202, "gio": "24/7", "dienthoai": "1055 / 02293 636 363 / 0229 625 25 25", "gia": "", "mota": "Hãng taxi toàn quốc, xe nhiều, đặt qua app hoặc tổng đài, phục vụ khắp TP. Hoa Lư và các điểm du lịch."}, {"loai": "Gọi xe", "ten": "Taxi Hoa Lư", "dia_chi": "Đội 4, thôn Đông Phú, xã Ninh Khang, TP. Hoa Lư, tỉnh Ninh Bình", "lat": 20.29347, "lon": 105.93503, "gio": "24/7", "dienthoai": "0229 2211 444", "gia": "", "mota": "Taxi địa phương giá rẻ, tài xế bản địa am hiểu đường tắt đến Tràng An, Hang Múa, Bích Động."}, {"loai": "Gọi xe", "ten": "Taxi Minh Long", "dia_chi": "Phường Nam Thành, TP. Hoa Lư, tỉnh Ninh Bình (khu vực phục vụ)", "lat": 20.25848, "lon": 105.9737, "gio": "24/7", "dienthoai": "02293 881 122", "gia": "", "mota": "Taxi xe đời mới, tài xế thân thiện, phục vụ khu vực TP. Hoa Lư."}, {"loai": "Gọi xe", "ten": "Taxi Mai Linh Nam Định", "dia_chi": "186 Thanh Bình, phường Lộc Hạ, TP. Nam Định, tỉnh Ninh Bình", "lat": 20.44291, "lon": 106.18904, "gio": "24/7", "dienthoai": "0228 625 25 25 / 0228 376 76 76", "gia": "", "mota": "Taxi Mai Linh chi nhánh Nam Định, phục vụ TP. Nam Định và các khu vực lân cận trong tỉnh."}, {"loai": "Gọi xe", "ten": "Taxi Hoàng Sa Nam Định", "dia_chi": "TP. Nam Định, tỉnh Ninh Bình (khu vực phục vụ)", "lat": 20.42804, "lon": 106.17489, "gio": "24/7", "dienthoai": "0228 3222 888", "gia": "", "mota": "Hãng taxi lâu năm tại Nam Định, giá cước cạnh tranh, đặt qua app hoặc tổng đài."}, {"loai": "Gọi xe", "ten": "Cho thuê xe máy Việt Dũng", "dia_chi": "64 đường 27 Tháng 7, phường Nam Bình, TP. Hoa Lư, tỉnh Ninh Bình", "lat": 20.24266, "lon": 105.97358, "gio": "06:00–22:30", "dienthoai": "0943 551 799", "gia": "80.000–150.000đ/ngày", "mota": "Cho thuê xe máy và xe máy điện, giao xe tận nơi tại ga, bến xe, khách sạn, hỗ trợ 24/7 khi xe gặp sự cố."}, {"loai": "Điểm du lịch", "ten": "Quần thể danh thắng Tràng An (di sản UNESCO)", "dia_chi": "Xã Ninh Xuân, Hoa Lư, tỉnh Ninh Bình", "lat": 20.25311, "lon": 105.91849, "gio": "7h00 – 16h00 hàng ngày", "dienthoai": "0229 362 0335", "gia": "300.000đ/người lớn; 150.000đ/trẻ em (1–1,3m); đã gồm đò và vé danh lam", "mota": "Di sản văn hóa và thiên nhiên thế giới với dãy núi đá vôi và hệ thống hang động kỳ vĩ, ngồi thuyền nan xuôi sông tham quan."}, {"loai": "Điểm du lịch", "ten": "Tam Cốc – Bích Động", "dia_chi": "Xã Ninh Hải, Hoa Lư, tỉnh Ninh Bình", "lat": 20.21632, "lon": 105.93745, "gio": "7h00 – 18h00 hàng ngày", "dienthoai": "", "gia": "Vé thắng cảnh 120.000đ/người lớn; vé đò 150.000đ/chuyến (4 khách)", "mota": "\"Vịnh Hạ Long trên cạn\" với 3 hang xuyên thủy trên sông Ngô Đồng và chùa Bích Động cổ trên núi."}, {"loai": "Điểm du lịch", "ten": "Cố đô Hoa Lư", "dia_chi": "Xã Trường Yên, Hoa Lư, tỉnh Ninh Bình", "lat": 20.28476, "lon": 105.90713, "gio": "7h00 – 17h00 hàng ngày", "dienthoai": "", "gia": "20.000đ/người lớn; 10.000đ/trẻ em", "mota": "Kinh đô đầu tiên của nước Đại Cồ Việt (968–1010) với đền thờ vua Đinh Tiên Hoàng và vua Lê Đại Hành."}, {"loai": "Điểm du lịch", "ten": "Chùa Bái Đính", "dia_chi": "Xã Gia Sinh, Gia Viễn, tỉnh Ninh Bình", "lat": 20.27569, "lon": 105.86631, "gio": "6h00 – 21h00 hàng ngày", "dienthoai": "091 389 91 35", "gia": "Vào cổng miễn phí; xe điện khứ hồi 60.000đ/người lớn; Bảo Tháp 50.000đ", "mota": "Quần thể chùa lớn nhất Đông Nam Á với hành lang La Hán dài nhất châu Á và nhiều kỷ lục Phật giáo Việt Nam."}, {"loai": "Điểm du lịch", "ten": "Hang Múa", "dia_chi": "Thôn Khê Đầu Hạ, xã Ninh Xuân, Hoa Lư, tỉnh Ninh Bình", "lat": 20.23093, "lon": 105.93741, "gio": "6h00 – 19h00 hàng ngày", "dienthoai": "", "gia": "140.000đ/người (trẻ dưới 1m miễn phí)", "mota": "Leo gần 500 bậc đá lên đỉnh núi Ngọa Long ngắm toàn cảnh 360 độ thung lũng Tam Cốc mùa lúa chín."}, {"loai": "Điểm du lịch", "ten": "Khu bảo tồn Vân Long (đầm Vân Long)", "dia_chi": "Xã Gia Vân, Gia Viễn, tỉnh Ninh Bình", "lat": 20.36246, "lon": 105.88259, "gio": "7h00 – 18h00 hàng ngày", "dienthoai": "0229 3889 237", "gia": "100.000đ/người lớn (gồm vé tham quan + đò); trẻ em 60.000đ", "mota": "\"Vịnh không sóng\" – khu bảo tồn đất ngập nước lớn nhất Bắc Bộ, nơi cư trú của voọc mông trắng quý hiếm."}, {"loai": "Điểm du lịch", "ten": "Động Am Tiên (\"Tuyệt tình cốc\")", "dia_chi": "Xã Trường Yên, Hoa Lư, tỉnh Ninh Bình", "lat": 20.28301, "lon": 105.91484, "gio": "7h00 – 17h00 hàng ngày", "dienthoai": "", "gia": "50.000đ/người lớn", "mota": "Thung lũng khép kín giữa núi đá vôi với hồ nước xanh trong và chùa Am Tiên, được ví như \"Tuyệt tình cốc\" của Ninh Bình."}, {"loai": "Điểm du lịch", "ten": "Nhà thờ đá Phát Diệm", "dia_chi": "Thị trấn Phát Diệm, Kim Sơn, tỉnh Ninh Bình", "lat": 20.09288, "lon": 106.07946, "gio": "6h30 – 18h30 hàng ngày", "dienthoai": "0229 3862 058", "gia": "Miễn phí tham quan", "mota": "Quần thể nhà thờ Công giáo rộng 22ha giao thoa kiến trúc đình chùa phương Đông và Gothic phương Tây, một trong những nhà thờ đá đẹp nhất Việt Nam."}, {"loai": "Điểm du lịch", "ten": "Chùa Tam Chúc", "dia_chi": "Thị trấn Ba Sao, Kim Bảng, tỉnh Ninh Bình (Hà Nam cũ)", "lat": 20.55287, "lon": 105.79584, "gio": "6h00 – 18h00 hàng ngày", "dienthoai": "0226 221 9999", "gia": "Vào cổng miễn phí; thuyền 200.000đ/người, xe điện khứ hồi 90.000đ/người", "mota": "Một trong những ngôi chùa lớn nhất thế giới bên hồ Tam Chúc với 3 điện thờ lớn và vườn cột kinh kỳ vĩ."}, {"loai": "Điểm du lịch", "ten": "Đền Trần (Nam Định)", "dia_chi": "Phường Lộc Vượng, TP. Nam Định, tỉnh Ninh Bình (Nam Định cũ)", "lat": 20.45495, "lon": 106.16786, "gio": "6h30 – 18h00 hàng ngày", "dienthoai": "0228 3849 224", "gia": "Miễn phí tham quan; gửi xe 10.000–20.000đ", "mota": "Nơi thờ 14 vị vua nhà Trần và Trần Hưng Đạo, nổi tiếng với lễ khai ấn đầu xuân cầu may, cầu lộc."}, {"loai": "Điểm du lịch", "ten": "Phủ Dầy (Vụ Bản)", "dia_chi": "Xã Kim Thái, Vụ Bản, tỉnh Ninh Bình (Nam Định cũ)", "lat": 20.36078, "lon": 106.07769, "gio": "Cả ngày", "dienthoai": "", "gia": "Miễn phí vào cửa (một số nguồn báo vé 80.000–100.000đ vào dịp lễ hội)", "mota": "Trung tâm tín ngưỡng thờ Mẫu Liễu Hạnh – một trong Tứ bất tử, lễ hội từ mùng 3 đến mùng 8 tháng 3 âm lịch."}, {"loai": "Điểm du lịch", "ten": "Thung Nham (vườn chim)", "dia_chi": "Làng Hải Nham, xã Ninh Hải, Hoa Lư, tỉnh Ninh Bình", "lat": 20.21875, "lon": 105.89202, "gio": "Mùa hè 7h00 – 18h00; mùa đông 7h30 – 17h30", "dienthoai": "0886 768 868", "gia": "Người lớn 250.000đ; trẻ em 1–1,3m 150.000đ (giá từ 01/04/2026)", "mota": "Khu du lịch sinh thái hơn 334ha với vườn chim, hang Bụt, động Tiên Cá và đàn chim về tổ lúc hoàng hôn."}, {"loai": "Điểm du lịch", "ten": "Biển Quất Lâm", "dia_chi": "Thị trấn Quất Lâm, Giao Thủy, tỉnh Ninh Bình (Nam Định cũ)", "lat": 20.19998, "lon": 106.36662, "gio": "Cả ngày", "dienthoai": "", "gia": "Miễn phí", "mota": "Bãi biển bình yên với cát mịn, sóng lớn và hải sản tươi ngon, cách trung tâm Nam Định cũ khoảng 30km."}, {"loai": "Điểm du lịch", "ten": "Chùa Cổ Lễ", "dia_chi": "Thị trấn Cổ Lễ, Trực Ninh, tỉnh Ninh Bình (Nam Định cũ)", "lat": 20.32193, "lon": 106.26495, "gio": "6h30 – 18h00 hàng ngày", "dienthoai": "0228 3881 051", "gia": "Miễn phí tham quan", "mota": "Ngôi chùa cổ giao thoa kiến trúc Đông – Tây với tháp Cửu Phẩm Liên Hoa cao 32m và quả chuông 9 tấn."}, {"loai": "Điểm du lịch", "ten": "Vương cung thánh đường Phú Nhai", "dia_chi": "Làng Phú Nhai, xã Xuân Phương, Xuân Trường, tỉnh Ninh Bình (Nam Định cũ)", "lat": 20.2999, "lon": 106.36277, "gio": "Cả ngày", "dienthoai": "", "gia": "Miễn phí tham quan", "mota": "Một trong 4 Tiểu vương cung thánh đường của Việt Nam với kiến trúc Gothic Tây Ban Nha bề thế bên giáo phận Bùi Chu."}];
-var map = L.map("map").setView([20.32, 105.95], 10.0);
-var gStreet = L.tileLayer("https://{s}.google.com/vt/lyrs=m&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
+var INIT_VIEW = [[20.32, 105.95], 10.0];
+var PROVINCE_SLUG = "ninh-binh";
+var PROVINCE_NAME = "Ninh Bình";
+
+try {
+  var recent = JSON.parse(localStorage.getItem("vn_travel_recent") || "[]");
+  recent = recent.filter(function(x){ return x.slug !== PROVINCE_SLUG; });
+  recent.unshift({ slug: PROVINCE_SLUG, name: PROVINCE_NAME });
+  if (recent.length > 5) recent = recent.slice(0, 5);
+  localStorage.setItem("vn_travel_recent", JSON.stringify(recent));
+} catch (e) {}
+
+var map = L.map("map").setView(INIT_VIEW[0], INIT_VIEW[1]);
 var gHybrid = L.tileLayer("https://{s}.google.com/vt/lyrs=y&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
+var gStreet = L.tileLayer("https://{s}.google.com/vt/lyrs=m&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
 var gTerrain = L.tileLayer("https://{s}.google.com/vt/lyrs=p&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
 var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"OpenStreetMap"});
 var gTraffic = L.tileLayer("https://{s}.google.com/vt/lyrs=h,traffic&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
+
 gHybrid.addTo(map);
 gTraffic.addTo(map);
-var ICONS = {"Nhà hàng": "🍽️", "Cà phê": "☕", "Khách sạn": "🏨", "Gọi xe": "🚕", "Điểm du lịch": "🏞️"};
-var BADGES = {"Nhà hàng": "nh", "Cà phê": "cf", "Khách sạn": "ks", "Gọi xe": "gx", "Điểm du lịch": "dl"};
+
+L.control.layers(
+  {
+    "🛰️ Vệ tinh + Tên đường": gHybrid,
+    "🗺️ Bản đồ đường": gStreet,
+    "⛰️ Địa hình": gTerrain,
+    "🌍 OpenStreetMap": osm
+  },
+  {
+    "🚦 Giao thông trực tiếp": gTraffic
+  },
+  { position: "topright", collapsed: true }
+).addTo(map);
+
+var ICONS = {"Nhà hàng": "🍽️", "Khách sạn": "🏨", "Cà phê": "☕", "Gọi xe": "🚕", "Điểm du lịch": "🏞️"};
+var BADGES = {"Nhà hàng": "nh", "Khách sạn": "ks", "Cà phê": "cf", "Gọi xe": "gx", "Điểm du lịch": "dl"};
+
+function stripVN(s){
+  return String(s == null ? "" : s)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase();
+}
 function iconFor(loai){
-  var e = ICONS[loai] || "\uD83D\uDCCD";
-  return L.divIcon({className:"", html:'<div class="poi-icon">'+e+'</div>', iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-14]});
+  var e = ICONS[loai] || "📍";
+  return L.divIcon({className:"", html:'<div class="poi-icon">'+e+'</div>', iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-15]});
 }
-function badgeCls(loai){
-  return BADGES[loai] || "xx";
+function badgeCls(loai){ return BADGES[loai] || "xx"; }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function haversineKm(lat1, lon1, lat2, lon2){
+  var R = 6371, dLat = (lat2-lat1)*Math.PI/180, dLon = (lon2-lon1)*Math.PI/180;
+  var a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
 }
-function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function popupHtml(d){
+function fmtDist(km){
+  if (km == null) return "";
+  return km < 1 ? Math.round(km * 1000) + " m" : km.toFixed(1) + " km";
+}
+
+var userPos = null;
+var userMarker = null;
+
+function popupHtml(d, distKm){
   var h = '<h3>'+esc(d.ten)+'</h3>';
-  h += '<div><span class="badge '+badgeCls(d.loai)+'">'+esc(d.loai)+'</span></div>';
-  h += '<div>\uD83D\uDCCD '+esc(d.dia_chi)+'</div>';
-  if(d.gio) h += '<div>\uD83D\uDD50 '+esc(d.gio)+'</div>';
-  if(d.dienthoai) h += '<div>\uD83D\uDCDE <a href="tel:'+esc(d.dienthoai.replace(/[ .]/g,""))+'">'+esc(d.dienthoai)+'</a></div>';
-  if(d.gia) h += '<div>\uD83D\uDCB0 '+esc(d.gia)+'</div>';
-  if(d.mota) h += '<div style="margin-top:4px;color:#444;">'+esc(d.mota)+'</div>';
+  h += '<div class="popup-row"><span class="badge '+badgeCls(d.loai)+'">'+esc(d.loai)+'</span>';
+  if (distKm != null) h += '<span class="dist-tag">Cách bạn '+fmtDist(distKm)+'</span>';
+  h += '</div>';
+  h += '<div class="popup-row">📍 '+esc(d.dia_chi)+'</div>';
+  if(d.gio) h += '<div class="popup-row">🕐 '+esc(d.gio)+'</div>';
+  if(d.dienthoai) h += '<div class="popup-row">📞 <a href="tel:'+esc(d.dienthoai.replace(/[ .]/g,""))+'">'+esc(d.dienthoai)+'</a></div>';
+  if(d.gia) h += '<div class="popup-row">💰 '+esc(d.gia)+'</div>';
+  if(d.mota) h += '<div class="popup-row" style="margin-top:6px;color:#334155;">'+esc(d.mota)+'</div>';
   h += '<div class="btns">';
-  h += '<a class="gm" target="_blank" href="https://www.google.com/maps/search/?api=1&query='+d.lat+','+d.lon+'">M\u1edf tr\u00ean Google Maps</a>';
-  h += '<a class="dir" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination='+d.lat+','+d.lon+'">D\u1eabn \u0111\u01b0\u1eddng t\u1edbi \u0111\u00e2y</a>';
-  if(d.dienthoai) h += '<a class="tel" href="tel:'+esc(d.dienthoai.replace(/[ .]/g,""))+'">G\u1ecdi \u0111i\u1ec7n</a>';
+  h += '<a class="gm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+d.lat+','+d.lon+'">Google Maps</a>';
+  h += '<a class="dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+d.lat+','+d.lon+'">Chỉ đường</a>';
+  if(d.dienthoai) h += '<a class="tel" href="tel:'+esc(d.dienthoai.replace(/[ .]/g,""))+'">Gọi điện</a>';
   h += '</div>';
   return h;
 }
+
 var markers = [];
 var listEl = document.getElementById("list");
+var searchEl = document.getElementById("search");
+var clearSearchEl = document.getElementById("clearSearch");
 var curFilter = "all";
+var selectedEl = null;
+
 function render(){
   listEl.innerHTML = "";
   markers.forEach(function(m){ map.removeLayer(m); });
   markers = [];
-  var q = document.getElementById("search").value.toLowerCase();
-  var shown = 0;
-  DATA.forEach(function(d, i){
+  var q = stripVN(searchEl.value.trim());
+  clearSearchEl.style.display = q ? "flex" : "none";
+
+  var items = [];
+  DATA.forEach(function(d){
     if(curFilter !== "all" && d.loai !== curFilter) return;
-    if(q && (d.ten+" "+d.dia_chi+" "+d.mota).toLowerCase().indexOf(q) < 0) return;
-    shown++;
+    if(q && stripVN(d.ten + " " + d.dia_chi + " " + d.mota + " " + d.loai).indexOf(q) < 0) return;
+    var distKm = userPos ? haversineKm(userPos.lat, userPos.lon, d.lat, d.lon) : null;
+    items.push({ d: d, distKm: distKm });
+  });
+
+  if (userPos) {
+    items.sort(function(a, b){ return a.distKm - b.distKm; });
+  }
+
+  document.getElementById("count").textContent = "Hiển thị " + items.length + "/" + DATA.length + " điểm" + (userPos ? " (gần nhất)" : "");
+
+  if (!items.length) {
+    listEl.innerHTML = '<div class="empty-msg">Không tìm thấy địa điểm phù hợp. Hãy thử từ khóa khác hoặc bấm "Tất cả".</div>';
+    return;
+  }
+
+  items.forEach(function(entry){
+    var d = entry.d;
     var mk = L.marker([d.lat, d.lon], {icon: iconFor(d.loai)}).addTo(map);
-    mk.bindPopup(popupHtml(d));
+    mk.bindPopup(popupHtml(d, entry.distKm));
     markers.push(mk);
     var div = document.createElement("div");
     div.className = "item";
-    div.innerHTML = '<div><span class="badge '+badgeCls(d.loai)+'">'+esc(d.loai)+'</span><span class="t">'+esc(d.ten)+'</span></div><div class="a">'+esc(d.dia_chi)+'</div>';
-    (function(m){ div.onclick = function(){ map.setView(m.getLatLng(), 16); m.openPopup(); }; })(mk);
+    div.innerHTML =
+      '<div class="item-head"><div><span class="badge '+badgeCls(d.loai)+'">'+esc(d.loai)+'</span><span class="t">'+esc(d.ten)+'</span></div>' +
+      (entry.distKm != null ? '<span class="dist-tag">'+fmtDist(entry.distKm)+'</span>' : '') +
+      '</div><div class="a">'+esc(d.dia_chi)+'</div>';
+    div.onclick = function(){
+      if (selectedEl) selectedEl.classList.remove("selected");
+      div.classList.add("selected");
+      selectedEl = div;
+      map.setView(mk.getLatLng(), 16, { animate: true });
+      mk.openPopup();
+    };
     listEl.appendChild(div);
   });
-  document.getElementById("count").textContent = "Hi\u1ec3n th\u1ecb "+shown+"/"+DATA.length+" \u0111\u1ecba \u0111i\u1ec3m";
 }
-document.getElementById("search").addEventListener("input", render);
+
+searchEl.addEventListener("input", render);
+clearSearchEl.addEventListener("click", function(){
+  searchEl.value = "";
+  searchEl.focus();
+  render();
+});
+
 var fbtns = document.querySelectorAll("#filters button");
 fbtns.forEach(function(b){
   b.addEventListener("click", function(){
@@ -789,8 +930,48 @@ fbtns.forEach(function(b){
     render();
   });
 });
+
+document.getElementById("fitBtn").addEventListener("click", function(){
+  if (markers.length) {
+    var group = L.featureGroup(markers);
+    map.fitBounds(group.getBounds().pad(0.08));
+  } else {
+    map.setView(INIT_VIEW[0], INIT_VIEW[1]);
+  }
+});
+
+var gpsBtn = document.getElementById("gpsBtn");
+gpsBtn.addEventListener("click", function(){
+  if (!navigator.geolocation) {
+    alert("Trình duyệt không hỗ trợ định vị GPS.");
+    return;
+  }
+  gpsBtn.textContent = "⏳ Đang định vị...";
+  navigator.geolocation.getCurrentPosition(function(pos){
+    userPos = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+    if (userMarker) map.removeLayer(userMarker);
+    userMarker = L.marker([userPos.lat, userPos.lon], {
+      icon: L.divIcon({ className: "", html: '<div class="user-dot"></div>', iconSize: [16,16], iconAnchor: [8,8] })
+    }).addTo(map).bindPopup("<strong>📍 Vị trí hiện tại của bạn</strong>");
+    map.setView([userPos.lat, userPos.lon], 13, { animate: true });
+    gpsBtn.textContent = "📍 Gần tôi";
+    gpsBtn.classList.add("active");
+    render();
+  }, function(){
+    gpsBtn.textContent = "📍 Gần tôi";
+    alert("Không thể lấy vị trí GPS. Vui lòng cho phép quyền truy cập vị trí trên trình duyệt.");
+  }, { enableHighAccuracy: true, timeout: 10000 });
+});
+
+var panelEl = document.getElementById("panel");
+var toggleBtn = document.getElementById("togglePanelBtn");
+toggleBtn.addEventListener("click", function(){
+  var collapsed = panelEl.classList.toggle("collapsed");
+  toggleBtn.textContent = collapsed ? "☰ Danh sách" : "✕ Thu gọn";
+  setTimeout(function(){ map.invalidateSize(); }, 180);
+});
+
 render();
-//]]>
 
 </script>
 </body>

@@ -1,12 +1,10 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="vi" lang="vi">
+<!DOCTYPE html>
+<html lang="vi">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Bản đồ Bản đồ du lịch Quảng Trị</title>
-<style type="text/css">
-/*<![CDATA[*/
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bản đồ du lịch Quảng Trị</title>
+<style>
 /* required styles */
 
 .leaflet-pane,
@@ -668,118 +666,261 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		print-color-adjust: exact;
 		}
 	}
-html,body{margin:0;padding:0;height:100%;font-family:Arial,Helvetica,sans-serif;}
-#wrap{display:flex;height:100vh;}
-#panel{width:330px;min-width:330px;background:#fff;border-right:1px solid #ddd;display:flex;flex-direction:column;z-index:1000;}
-#panel h2{margin:0;padding:12px 14px;background:#1F6F3B;color:#fff;font-size:16px;}
-#panel .sub{padding:8px 14px;font-size:12px;color:#555;border-bottom:1px solid #eee;}
-#search{margin:10px 14px 4px;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:14px;}
-#filters{display:flex;gap:6px;padding:8px 14px;flex-wrap:wrap;}
-#filters button{flex:1;padding:7px 4px;border:1px solid #1F6F3B;background:#fff;color:#1F6F3B;border-radius:6px;font-size:13px;cursor:pointer;white-space:nowrap;}
-#filters button.active{background:#1F6F3B;color:#fff;}
-#list{flex:1;overflow-y:auto;padding:0 0 10px;}
-.item{padding:9px 14px;border-bottom:1px solid #f0f0f0;cursor:pointer;}
-.item:hover{background:#f4f9f5;}
-.item .t{font-weight:bold;font-size:14px;}
-.item .a{font-size:12px;color:#666;margin-top:2px;}
-.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;color:#fff;margin-right:6px;}
-.badge.nh{background:#e67e22;} .badge.ks{background:#2980b9;} .badge.dl{background:#27ae60;} .badge.cf{background:#8e5a2b;} .badge.xx{background:#7f8c8d;}
+
+
+:root{
+  --primary:#145c36;
+  --primary-dark:#0e4628;
+  --primary-soft:#e8f5ee;
+  --bg:#f5f8f6;
+  --surface:#ffffff;
+  --border:#d5e2da;
+  --text:#112218;
+  --muted:#475569;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;height:100%;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);}
+#wrap{display:flex;height:100vh;width:100vw;overflow:hidden;}
+#panel{width:370px;min-width:350px;background:var(--surface);border-right:1.5px solid var(--border);display:flex;flex-direction:column;z-index:1000;box-shadow:2px 0 12px rgba(0,0,0,.08);}
+.panel-header{background:linear-gradient(135deg,#0f4c2c,#196b3f);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;}
+.back-btn{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.35);white-space:nowrap;transition:background .15s;}
+.back-btn:hover{background:rgba(255,255,255,.3);}
+.panel-title{margin:0;font-size:17px;font-weight:800;line-height:1.25;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#togglePanelBtn{display:none;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.sub-bar{padding:8px 14px;font-size:13px;font-weight:600;color:var(--muted);border-bottom:1px solid #e6eee9;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f8fbf9;}
+.tool-btns{display:flex;gap:6px;}
+.tool-btn{border:1.5px solid var(--primary);background:#fff;color:var(--primary);border-radius:7px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.tool-btn:hover,.tool-btn.active{background:var(--primary);color:#fff;}
+.search-box{position:relative;margin:10px 14px 6px;}
+#search{width:100%;padding:11px 36px 11px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:15px;color:var(--text);outline:none;}
+#search:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(20,92,54,.15);}
+#clearSearch{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:none;border-radius:50%;background:#e2e8f0;color:#1e293b;font-size:16px;font-weight:700;cursor:pointer;display:none;align-items:center;justify-content:center;}
+#filters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 14px 10px;border-bottom:1px solid #e6eee9;}
+#filters button{padding:9px 4px;border:1.5px solid var(--primary);background:#fff;color:var(--primary);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s;}
+#filters button:hover{background:var(--primary-soft);}
+#filters button.active{background:var(--primary);color:#fff;}
+#list{flex:1;overflow-y:auto;padding:4px 0 14px;}
+.item{padding:11px 14px;border-bottom:1px solid #edf2ef;cursor:pointer;transition:background .12s;}
+.item:hover{background:#f0f9f4;}
+.item.selected{background:#e4f3ea;border-left:4px solid var(--primary);padding-left:10px;}
+.item-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px;}
+.item .t{font-weight:700;font-size:15px;color:#0f291a;line-height:1.35;}
+.item .a{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.4;}
+.dist-tag{font-size:12px;font-weight:700;color:#0369a1;background:#e0f2fe;padding:2px 7px;border-radius:999px;white-space:nowrap;}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;margin-right:6px;}
+.badge.nh{background:#d97706;}
+.badge.ks{background:#1d4ed8;}
+.badge.dl{background:#15803d;}
+.badge.cf{background:#7c2d12;}
+.badge.gx{background:#b91c1c;}
+.badge.xx{background:#475569;}
 #map{flex:1;height:100vh;}
-.poi-icon{font-size:22px;text-align:center;line-height:30px;width:30px;height:30px;background:#fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.4);}
-.leaflet-popup-content{font-size:13px;line-height:1.5;min-width:230px;}
-.leaflet-popup-content h3{margin:0 0 6px;font-size:15px;}
-.btns{margin-top:8px;}
-.btns a{display:inline-block;margin:3px 6px 0 0;padding:7px 12px;border-radius:6px;text-decoration:none;font-size:13px;color:#fff;}
-.btns a.gm{background:#1a73e8;} .btns a.dir{background:#1F6F3B;} .btns a.tel{background:#e67e22;}
+.poi-icon{font-size:20px;text-align:center;line-height:32px;width:32px;height:32px;background:#fff;border:2px solid #145c36;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.35);}
+.user-dot{width:16px;height:16px;background:#2563eb;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 6px rgba(37,99,235,.28);}
+.leaflet-popup-content{font-size:14px;line-height:1.55;min-width:250px;max-width:300px;}
+.leaflet-popup-content h3{margin:0 0 6px;font-size:16px;color:#0f291a;}
+.popup-row{margin:4px 0;color:#1e293b;}
+.btns{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;}
+.btns a{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700;color:#fff;}
+.btns a.gm{background:#1a73e8;}
+.btns a.dir{background:#145c36;}
+.btns a.tel{background:#c2410c;}
+.empty-msg{padding:24px 16px;text-align:center;color:var(--muted);font-size:14px;}
 @media (max-width:760px){
   #wrap{flex-direction:column;}
-  #panel{width:100%;min-width:0;max-height:42vh;border-right:none;border-bottom:1px solid #ddd;}
-  #map{height:58vh;}
+  #panel{width:100%;min-width:0;max-height:46vh;border-right:none;border-bottom:1.5px solid var(--border);}
+  #panel.collapsed{max-height:none;height:auto;}
+  #panel.collapsed .sub-bar,
+  #panel.collapsed .search-box,
+  #panel.collapsed #filters,
+  #panel.collapsed #list{display:none;}
+  #togglePanelBtn{display:inline-block;}
+  #map{flex:1;height:54vh;}
+  #panel.collapsed + #map{height:calc(100vh - 58px);}
 }
-/*]]>*/
+
 </style>
 </head>
 <body>
 <div id="wrap">
   <div id="panel">
-    <h2>🗺️ Bản đồ du lịch Quảng Trị</h2>
-    <div class="sub" id="count"></div>
-    <input id="search" type="text" placeholder="Tìm tên, địa chỉ..." />
+    <div class="panel-header">
+      <a class="back-btn" href="index.html" title="Quay về danh sách 34 tỉnh/thành">← 34 Tỉnh</a>
+      <h2 class="panel-title">Bản đồ du lịch Quảng Trị</h2>
+      <button id="togglePanelBtn" type="button">✕ Thu gọn</button>
+    </div>
+    <div class="sub-bar">
+      <span id="count"></span>
+      <div class="tool-btns">
+        <button id="gpsBtn" class="tool-btn" type="button" title="Định vị và sắp xếp điểm gần bạn nhất">📍 Gần tôi</button>
+        <button id="fitBtn" class="tool-btn" type="button" title="Xem toàn bộ bản đồ tỉnh">🎯 Toàn tỉnh</button>
+      </div>
+    </div>
+    <div class="search-box">
+      <input id="search" type="search" autocomplete="off" placeholder="Tìm tên quán, địa chỉ (có/không dấu)..." />
+      <button id="clearSearch" type="button" title="Xóa">&times;</button>
+    </div>
     <div id="filters">
-      <button data-f="all" class="active">Tất cả</button>
-      <button data-f="Nhà hàng">🍽️ Ăn</button>
-      <button data-f="Cà phê">☕ Cafe</button>
-      <button data-f="Khách sạn">🏨 Ở</button>
-      <button data-f="Điểm du lịch">🏞️ Chơi</button>
-      <button data-f="Gọi xe">🚕 Gọi xe</button>
+      <button data-f="all" class="active" type="button">Tất cả</button>
+      <button data-f="Nhà hàng" type="button">🍽️ Ăn</button>
+      <button data-f="Khách sạn" type="button">🏨 Ở</button>
+      <button data-f="Cà phê" type="button">☕ Cafe</button>
+      <button data-f="Gọi xe" type="button">🚕 Gọi xe</button>
+      <button data-f="Điểm du lịch" type="button">🏞️ Chơi</button>
     </div>
     <div id="list"></div>
   </div>
   <div id="map"></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="text/javascript">
+<script>
 
-//<![CDATA[
 var DATA = [{"loai": "Nhà hàng", "ten": "Cháo bánh canh gạo sát cá lóc", "dia_chi": "76 Tôn Đức Thắng, phường Nam Lý, TP. Đồng Hới, tỉnh Quảng Trị", "lat": 17.46477, "lon": 106.59415, "gio": "Buổi sáng", "dienthoai": "", "gia": "Khoảng 25.000–30.000đ/tô", "mota": "Cháo bánh canh (cháo bột) đặc sản Quảng Bình: sợi bột gạo/mì dai mềm, nước dùng hầm xương ngọt, cá lóc đồng; gần ga Đồng Hới."}, {"loai": "Nhà hàng", "ten": "Bánh khoái Tứ Quý", "dia_chi": "17 Cô Tám, phường Hải Đình, TP. Đồng Hới, tỉnh Quảng Trị", "lat": 17.46463, "lon": 106.6268, "gio": "12:00–23:00", "dienthoai": "", "gia": "Từ 20.000đ", "mota": "Quán bánh khoái nổi tiếng nhất Đồng Hới: vỏ giòn, nhân tôm thịt, nước chấm gan béo đặc trưng; kèm bánh bèo, nem lụi, bánh canh."}, {"loai": "Nhà hàng", "ten": "Bánh bèo Cô Vân", "dia_chi": "82 Lê Thành Đồng, TP. Đồng Hới, tỉnh Quảng Trị", "lat": 17.48137, "lon": 106.61988, "gio": "07:00–21:30", "dienthoai": "0232 3717 999", "gia": "Khoảng 15.000–30.000đ/đĩa", "mota": "Bánh bèo – bánh lọc – bánh nậm Quảng Bình, quán địa phương lâu năm được khách đánh giá ngon, giá hợp lý."}, {"loai": "Nhà hàng", "ten": "Hải sản Minh Lưu", "dia_chi": "185 Trương Pháp, phường Hải Thành, TP. Đồng Hới, tỉnh Quảng Trị", "lat": 17.49366, "lon": 106.6257, "gio": "8:00–23:30", "dienthoai": "0911 863 683", "gia": "Bình dân; mực nhảy khoảng 100.000–300.000đ/người", "mota": "Nhà hàng hải sản 30+ năm mặt biển Nhật Lệ, chuyên mực nhảy tươi sống; view biển, không gian rộng hàng trăm khách."}, {"loai": "Nhà hàng", "ten": "Vua Cơm Niêu", "dia_chi": "Đường Phạm Văn Đồng, phường Đức Ninh Đông, TP. Đồng Hới, tỉnh Quảng Trị", "lat": 17.4588, "lon": 106.61556, "gio": "", "dienthoai": "0768 586 668", "gia": "", "mota": "Nhà hàng 3 tầng sức chứa ~1000 khách: cơm niêu truyền thống, hải sản tươi (ghẹ, tôm hùm, cá mú) và món dân dã Việt."}, {"loai": "Nhà hàng", "ten": "Nhà hàng cơm niêu Minh Phượng", "dia_chi": "141 Lý Thường Kiệt, phường Đồng Phú, TP. Đồng Hới, tỉnh Quảng Trị", "lat": 17.4805, "lon": 106.61927, "gio": "", "dienthoai": "", "gia": "", "mota": "Nhà hàng cơm niêu 10 năm ở Đồng Hới: cơm niêu, tôm khô kho quẹt, canh cua rau đay; đặc biệt có bồ câu tần thuốc bắc."}, {"loai": "Nhà hàng", "ten": "Nhà hàng Phương Mận", "dia_chi": "Bãi biển Nhật Lệ 2, đường Trương Pháp, phường Hải Thành, TP. Đồng Hới, tỉnh Quảng Trị", "lat": 17.48209, "lon": 106.62549, "gio": "", "dienthoai": "0232 3828 968 – 0396 490 902", "gia": "", "mota": "Nhà hàng ven biển Nhật Lệ 2, phục vụ hải sản tươi theo mùa; tọa độ cấp đường, cần xác minh lại vị trí quán."}, {"loai": "Nhà hàng", "ten": "Bánh bèo Dì Tiếp", "dia_chi": "27 Lê Thành Đồng, phường Hải Thành, TP. Đồng Hới, tỉnh Quảng Trị", "lat": 17.48276, "lon": 106.62033, "gio": "6:00–21:00", "dienthoai": "", "gia": "15.000–30.000đ", "mota": "Chuyên duy nhất món bánh bèo Quảng Bình: bánh mỏng, nhân tôm biển xào thơm, nước mắm pha đặc trưng."}, {"loai": "Nhà hàng", "ten": "Nhà Hàng Chân Cầu - Cửa Việt", "dia_chi": "Khu Phố 5, thị trấn Cửa Việt, huyện Gio Linh, tỉnh Quảng Trị", "lat": 16.90319, "lon": 107.18356, "gio": "07:00 - 21:00", "dienthoai": "0355 914 377", "gia": "", "mota": "Hải sản tươi sống Cửa Việt nướng than hoa (tu hài, ốc hương, tôm sú, mực nướng sa tế, hàu sữa mỡ hành), cam kết dịch vụ bảo hành 100%."}, {"loai": "Nhà hàng", "ten": "Quán Gà Chỉ Tuấn Béo", "dia_chi": "15 Đặng Dung, TP. Đông Hà, tỉnh Quảng Trị", "lat": 16.82052, "lon": 107.10617, "gio": "06:00 - 22:00", "dienthoai": "0914 201 620", "gia": "", "mota": "Gà ta đặc sản: gà thiên lý nướng than hoa, bánh ướt gà kho củ nén; không gian thoáng đãng, sạch sẽ."}, {"loai": "Nhà hàng", "ten": "Bánh ướt Phương Lang thịt heo Dì Si", "dia_chi": "Làng Phương Lang, xã Hải Ba, huyện Hải Lăng, tỉnh Quảng Trị", "lat": 16.76261, "lon": 107.27902, "gio": "06:00 - 14:00", "dienthoai": "", "gia": "Khoảng 30.000đ/suất", "mota": "Đặc sản làng nghề bánh ướt Phương Lang: bánh tráng mỏng từ gạo, ăn cùng thịt heo ba chỉ luộc, rau sống và nước mắm pha bí quyết."}, {"loai": "Nhà hàng", "ten": "Cháo bột vịt O Nhơn", "dia_chi": "172 Hàm Nghi, TP. Đông Hà, tỉnh Quảng Trị", "lat": 16.80612, "lon": 107.09954, "gio": "10:30 - 12:00", "dienthoai": "", "gia": "25.000 - 35.000đ", "mota": "Cháo bột lọc sánh đặc / bánh canh vịt: thịt vịt mềm thơm, huyết, trứng cút, chả cây, ăn kèm nước mắm gừng cay nồng."}, {"loai": "Nhà hàng", "ten": "Cháo cá bột O Tình", "dia_chi": "03 Hùng Vương, thị trấn Diên Sanh, huyện Hải Lăng, tỉnh Quảng Trị", "lat": 16.69081, "lon": 107.24374, "gio": "06:00 - 20:00", "dienthoai": "0977 645 738", "gia": "Khoảng 20.000đ/bát", "mota": "Cháo cá Hải Lăng: sợi bột trụ dai ăn cùng cá lóc/cá chuối chế biến cầu kỳ — đặc sản vùng Hải Lăng."}, {"loai": "Nhà hàng", "ten": "Bún Bò Gốc Huế", "dia_chi": "62 Hải Thượng Lãn Ông, Phường 5, TP. Đông Hà, tỉnh Quảng Trị", "lat": 16.81104, "lon": 107.10077, "gio": "Mở cửa cả ngày", "dienthoai": "0908 106 515", "gia": "", "mota": "Bún bò vị cay nồng kiểu Huế: thịt bò tái, giò chả, huyết heo, nước lèo sa tế sả mắm ruốc; quán nhỏ sạch sẽ, chủ thân thiện."}, {"loai": "Nhà hàng", "ten": "Cơm niêu Việt Nam", "dia_chi": "153 Lý Thường Kiệt, TP. Đông Hà, tỉnh Quảng Trị", "lat": 16.80188, "lon": 107.1087, "gio": "08:00 - 21:00", "dienthoai": "023 3359 9888", "gia": "50.000 - 200.000đ/món", "mota": "Cơm gia đình nấu niêu đất hạt mềm xốp, món mặn dân dã hợp khẩu vị chung; mặt tiền đường lớn, không gian thoáng mát."}, {"loai": "Cà phê", "ten": "Tree Hugger Café", "dia_chi": "30 Nguyễn Du, TP. Đồng Hới, tỉnh Quảng Trị", "lat": 17.47613, "lon": 106.62323, "gio": "08:00 - 22:00", "dienthoai": "0935 983 831", "gia": "", "mota": "Quán nhỏ xinh bên bờ sông Nhật Lệ: cà phê rang xay nguyên chất, ống hút tre thân thiện môi trường, góc cây xanh thư giãn."}, {"loai": "Cà phê", "ten": "Paven Coffee", "dia_chi": "22 Quách Xuân Kỳ (Khách sạn Hữu Nghị), TP. Đồng Hới, tỉnh Quảng Trị", "lat": 17.47141, "lon": 106.62413, "gio": "", "dienthoai": "", "gia": "", "mota": "Phong cách châu Âu thanh lịch, ban công nhìn toàn cảnh biển và cầu Nhật Lệ; đồ uống cà phê, trà, nước ép, có bãi đỗ xe rộng."}, {"loai": "Cà phê", "ten": "Amanda Cafe", "dia_chi": "25 Đường 23 tháng 8, TP. Đồng Hới, tỉnh Quảng Trị", "lat": 17.46113, "lon": 106.61675, "gio": "", "dienthoai": "", "gia": "15.000 - 50.000đ", "mota": "View ngắm toàn cảnh sông Nhật Lệ và cầu Nhật Lệ lung linh về đêm; không gian rộng rãi, sang trọng, hợp hẹn hò."}, {"loai": "Cà phê", "ten": "Fcoffee", "dia_chi": "33A Trần Quang Khải, TP. Đồng Hới, tỉnh Quảng Trị", "lat": 17.4769, "lon": 106.61638, "gio": "", "dienthoai": "", "gia": "", "mota": "Kiến trúc mái vòm Địa Trung Hải lạ mắt, sân vườn cây xanh mát; nổi bật các món cà phê pha máy Espresso, Capuchino, Latte, Mocha."}, {"loai": "Cà phê", "ten": "The Rustic Coffee", "dia_chi": "64 Ngô Quyền, Phường 5, TP. Đông Hà, tỉnh Quảng Trị", "lat": 16.8123, "lon": 107.10145, "gio": "", "dienthoai": "0943 878 797", "gia": "", "mota": "Phong cách vintage, ban công nhiều góc sống ảo; cà phê bọt biển được đánh giá ngon, giá nhẹ nhàng, nhân viên thân thiện."}, {"loai": "Cà phê", "ten": "Retro Coffee", "dia_chi": "49 Ngô Quyền, TP. Đông Hà, tỉnh Quảng Trị", "lat": 16.81241, "lon": 107.10209, "gio": "06:00 - 22:30", "dienthoai": "0935 833 385", "gia": "", "mota": "Hệ thống cà phê tuyển hạt từ nông trại, rang xay tại chỗ; đặc trưng cà phê muối, thiết kế tối giản thoáng mát."}, {"loai": "Cà phê", "ten": "CAMON COFFEE", "dia_chi": "25 Lê Hồng Phong, TP. Đông Hà, tỉnh Quảng Trị", "lat": 16.81314, "lon": 107.10228, "gio": "06:00 - 22:30", "dienthoai": "0985 111 592", "gia": "", "mota": "View đẹp nhất nhì Đông Hà: giếng trời, cây xanh trong dãy nhà 3 tầng; menu đa dạng từ cà phê, trà sữa đến sinh tố."}, {"loai": "Cà phê", "ten": "Trinh Lavie", "dia_chi": "225 Hùng Vương, TP. Đông Hà, tỉnh Quảng Trị", "lat": 16.80226, "lon": 107.1067, "gio": "", "dienthoai": "0962 957 474", "gia": "", "mota": "Không gian rộng rãi ngay trung tâm thành phố Đông Hà, đồ uống đa dạng, địa điểm thư giãn thoải mái."}, {"loai": "Khách sạn", "ten": "Sun Spa Resort & Villa", "dia_chi": "Đường Võ Nguyên Giáp, phường Đồng Hới, tỉnh Quảng Trị", "lat": 17.47961, "lon": 106.63338, "gio": "", "dienthoai": "", "gia": "Từ 2.450.000đ/đêm", "mota": "Resort 5 sao trên bán đảo cát Bảo Ninh, 3 mặt giáp biển Nhật Lệ; ~300 phòng/biệt thự, bãi biển riêng, sân golf, spa, hồ bơi trong nhà và ngoài trời."}, {"loai": "Khách sạn", "ten": "Meliá Vinpearl Quảng Bình", "dia_chi": "Quách Xuân Kỳ, Đồng Hới, tỉnh Quảng Trị", "lat": 17.46568, "lon": 106.62642, "gio": "", "dienthoai": "", "gia": "Từ 1.800.000đ/đêm", "mota": "Khách sạn 5 sao bên sông Nhật Lệ, ngay trung tâm Đồng Hới; nội thất sang trọng, view sông và biển."}, {"loai": "Khách sạn", "ten": "Sea Star Resort", "dia_chi": "Bãi biển Nhân Trạch, xã Nam Trạch, tỉnh Quảng Trị", "lat": 17.5297, "lon": 106.59687, "gio": "", "dienthoai": "", "gia": "", "mota": "Resort 4 sao phong cách bungalow bên bãi biển Nhân Trạch hoang sơ; hồ bơi vô cực hướng biển, bãi biển riêng, cách sân bay Đồng Hới ~2km."}, {"loai": "Khách sạn", "ten": "Duy Tân Hotel & Resort", "dia_chi": "Đường Võ Nguyên Giáp, phường Đồng Hới, tỉnh Quảng Trị", "lat": 17.46184, "lon": 106.64368, "gio": "", "dienthoai": "0913 401 335", "gia": "1.400.000–2.000.000đ/đêm", "mota": "Khách sạn–resort 4 sao trên bờ biển Bảo Ninh; 168 phòng Deluxe/Suite hướng biển, hồ bơi ngoài trời, spa, gym."}, {"loai": "Khách sạn", "ten": "Mường Thanh Holiday Quảng Bình", "dia_chi": "119 Trương Pháp, phường Đồng Hới, tỉnh Quảng Trị", "lat": 17.48629, "lon": 106.62701, "gio": "", "dienthoai": "", "gia": "Từ 760.000đ/đêm", "mota": "Khách sạn 4 sao gần biển Nhật Lệ; thuận tiện di chuyển đến sân bay, ga Đồng Hới và động Phong Nha."}, {"loai": "Khách sạn", "ten": "Quang Phú Resort", "dia_chi": "379 Trương Pháp, phường Đồng Thuận, tỉnh Quảng Trị", "lat": 17.50906, "lon": 106.61462, "gio": "", "dienthoai": "", "gia": "Từ ~837.000đ/đêm", "mota": "Resort 3 sao đối diện biển Nhật Lệ; 93 phòng, nhà hàng 200 khách, bể bơi 600m², cách sân bay Đồng Hới ~5km."}, {"loai": "Khách sạn", "ten": "Mường Thanh Grand Quảng Trị", "dia_chi": "68 Lê Duẩn, phường Đông Hà, tỉnh Quảng Trị", "lat": 16.81905, "lon": 107.10621, "gio": "", "dienthoai": "0233 3898 888", "gia": "Từ 670.000đ/đêm", "mota": "Khách sạn 4 sao đầu tiên tại Đông Hà, 175 phòng; nhà hàng, spa, gym, karaoke, hồ bơi trong nhà, vị trí trung tâm."}, {"loai": "Khách sạn", "ten": "Sepon Boutique Resort", "dia_chi": "Khu phố 7, thị trấn Cửa Việt, tỉnh Quảng Trị", "lat": 16.91222, "lon": 107.18565, "gio": "", "dienthoai": "0233 3824 668", "gia": "Từ ~1.233.000đ/đêm", "mota": "Resort 3 sao đối diện bãi biển Cửa Việt; phòng view biển, hồ bơi ngoài trời, spa, BBQ, không gian yên tĩnh."}, {"loai": "Khách sạn", "ten": "Khách sạn Hữu Nghị Đông Hà", "dia_chi": "68 Trần Hưng Đạo, Đông Hà, tỉnh Quảng Trị", "lat": 16.82229, "lon": 107.09421, "gio": "", "dienthoai": "0233 3852 361", "gia": "", "mota": "Khách sạn ngay trung tâm Đông Hà, mặt tiền đại lộ lớn; bãi đậu xe rộng, nhà ăn, trung tâm tổ chức sự kiện."}, {"loai": "Khách sạn", "ten": "Khách sạn Công Đoàn Đông Hà", "dia_chi": "4 Lê Lợi, Đông Hà, tỉnh Quảng Trị", "lat": 16.81445, "lon": 107.10473, "gio": "", "dienthoai": "0233 3553 909", "gia": "", "mota": "Khách sạn 3 sao trung tâm Đông Hà; giá phải chăng, phòng nghỉ chất lượng tốt, phục vụ chu đáo."}, {"loai": "Khách sạn", "ten": "Sài Gòn Đông Hà Hotel", "dia_chi": "01 Bùi Thị Xuân, Đông Hà, tỉnh Quảng Trị", "lat": 16.82408, "lon": 107.10155, "gio": "", "dienthoai": "0233 3577 888", "gia": "~936.000đ/đêm", "mota": "Khách sạn 4 sao phong cách hiện đại kết hợp cổ điển; nhà hàng, hồ bơi, sân thượng, phục vụ thân thiện."}, {"loai": "Khách sạn", "ten": "Khách sạn Khải Hoàn", "dia_chi": "89 Nguyễn Huệ, Đông Hà, tỉnh Quảng Trị", "lat": 16.81833, "lon": 107.09596, "gio": "", "dienthoai": "0917 231 338", "gia": "Từ ~250.000đ/đêm", "mota": "Khách sạn giá rẻ trung tâm Đông Hà, được khách đánh giá tốt (4.4/5); có hồ bơi, wifi, bãi đậu xe."}, {"loai": "Điểm du lịch", "ten": "Động Phong Nha", "dia_chi": "Thị trấn Phong Nha, xã Phong Nha, tỉnh Quảng Trị", "lat": 17.58222, "lon": 106.28236, "gio": "7:30–16:00 hàng ngày", "dienthoai": "", "gia": "150.000đ/người lớn; thuyền tham quan 700.000đ/chuyến (tối đa 12 người)", "mota": "Kỳ quan \"Đệ nhất động\": hang động nước với sông ngầm, thạch nhũ kỳ vĩ trong VQG Phong Nha – Kẻ Bàng (Di sản UNESCO)."}, {"loai": "Điểm du lịch", "ten": "Hang Sơn Đoòng", "dia_chi": "Vườn quốc gia Phong Nha – Kẻ Bàng, xã Phong Nha, tỉnh Quảng Trị", "lat": 17.61155, "lon": 106.30665, "gio": "Tour 6 ngày 5 đêm, tổ chức tháng 1–8 hằng năm", "dienthoai": "", "gia": "80 triệu đ/người (~3.000 USD); tour đã kín chỗ đến hết năm 2028", "mota": "Hang động lớn nhất thế giới; chỉ khai thác qua tour độc quyền của Oxalis Adventure, tối đa 10 khách/đoàn, độ tuổi 18–70."}, {"loai": "Điểm du lịch", "ten": "Động Thiên Đường", "dia_chi": "Thị trấn Phong Nha, xã Phong Nha, tỉnh Quảng Trị", "lat": 17.53045, "lon": 106.22805, "gio": "7:00–16:30 hàng ngày", "dienthoai": "0232 3506 777", "gia": "250.000đ/người lớn; 125.000đ/trẻ em (1,1–1,3m); xe điện khứ hồi ~100.000đ", "mota": "\"Hoàng cung trong lòng đất\": hang khô dài nhất châu Á (31,4 km), cầu gỗ 1 km xuyên qua hệ thạch nhũ kỳ ảo."}, {"loai": "Điểm du lịch", "ten": "Vũng Chùa – Đảo Yến (nơi an nghỉ Đại tướng Võ Nguyên Giáp)", "dia_chi": "Thôn Thọ Sơn, xã Quảng Đông, tỉnh Quảng Trị", "lat": 17.92337, "lon": 106.49037, "gio": "Cả ngày", "dienthoai": "", "gia": "Miễn phí", "mota": "Nơi an nghỉ của Đại tướng Võ Nguyên Giáp tại Mũi Rồng, mặt hướng ra biển Đông, đối diện đảo Yến."}, {"loai": "Điểm du lịch", "ten": "Thành cổ Quảng Trị", "dia_chi": "Đường Nguyễn Tri Phương, phường Quảng Trị, tỉnh Quảng Trị", "lat": 16.7532, "lon": 107.18949, "gio": "7:00–17:00 hàng ngày", "dienthoai": "", "gia": "Miễn phí (dâng hương + thuyết minh theo đoàn ~350.000đ/đoàn)", "mota": "Di tích quốc gia đặc biệt, chứng tích 81 ngày đêm giữ thành năm 1972."}, {"loai": "Điểm du lịch", "ten": "Cầu Hiền Lương – sông Bến Hải", "dia_chi": "Thôn Hiền Lương, huyện Vĩnh Linh cũ, tỉnh Quảng Trị", "lat": 17.00453, "lon": 107.05125, "gio": "Luôn mở cửa", "dienthoai": "", "gia": "Khu di tích đôi bờ Hiền Lương – Bến Hải: 40.000đ/người lớn, 10.000đ/trẻ em", "mota": "Cây cầu chứng tích chia cắt hai miền 1954–1976 bên vĩ tuyến 17, biểu tượng khát vọng thống nhất non sông."}, {"loai": "Điểm du lịch", "ten": "Địa đạo Vịnh Mốc", "dia_chi": "Thôn Vịnh Mốc, huyện Vĩnh Linh cũ, tỉnh Quảng Trị", "lat": 17.07426, "lon": 107.1103, "gio": "7:00–17:00 hàng ngày", "dienthoai": "", "gia": "40.000đ/người lớn; 20.000đ/trẻ em", "mota": "Hệ thống làng hầm 3 tầng dưới lòng đất thời chiến, nơi 17 em bé chào đời trong địa đạo; cần xác minh lại đơn vị xã mới."}, {"loai": "Điểm du lịch", "ten": "Động Tiên Sơn", "dia_chi": "Xã Phong Nha, tỉnh Quảng Trị (nằm ngay trên động Phong Nha)", "lat": 17.61237, "lon": 106.30587, "gio": "7:30–16:00 hàng ngày", "dienthoai": "", "gia": "80.000đ/người lớn; thuyền chung tuyến Phong Nha 700.000đ/chuyến", "mota": "Hang khô kỳ bí phía trên động Phong Nha, nổi tiếng \"dàn nhạc đá\" — phiến nhũ gõ phát âm thanh như cồng chiêng."}, {"loai": "Điểm du lịch", "ten": "Sông Chày – Hang Tối", "dia_chi": "Xã Phong Nha, tỉnh Quảng Trị", "lat": 17.54498, "lon": 106.23476, "gio": "8:00–16:00 (ngừng bán vé lúc 16:00)", "dienthoai": "", "gia": "Phổ thông 270.000đ; trọn gói (zipline 400m + tắm bùn + kayak) 450.000đ", "mota": "Điểm du lịch sinh thái – mạo hiểm: zipline băng sông, tắm bùn trong hang, chèo kayak trên sông xanh ngọc bích."}, {"loai": "Điểm du lịch", "ten": "Suối Nước Moọc", "dia_chi": "Xã Phong Nha (khu vực Phúc Trạch cũ), tỉnh Quảng Trị", "lat": 17.55537, "lon": 106.23544, "gio": "8:00–16:00 hàng ngày", "dienthoai": "", "gia": "Vé tham quan 80.000đ; trọn gói vui chơi 180.000đ", "mota": "\"Viên ngọc xanh\" Trường Sơn: suối nước xanh ngọc bích, chèo kayak, tắm suối, cầu gỗ giữa rừng nguyên sinh."}, {"loai": "Điểm du lịch", "ten": "Bãi biển Nhật Lệ", "dia_chi": "189 Trương Pháp, phường Đồng Hới, tỉnh Quảng Trị", "lat": 17.49963, "lon": 106.62197, "gio": "Cả ngày", "dienthoai": "", "gia": "Miễn phí", "mota": "Bãi biển nổi tiếng nhất Đồng Hới: cát trắng mịn, sóng êm, nơi ngắm bình minh và hoàng hôn đẹp."}, {"loai": "Điểm du lịch", "ten": "Nhà thờ Tam Tòa (chứng tích chiến tranh)", "dia_chi": "Đường Nguyễn Du, phường Đồng Mỹ, TP Đồng Hới cũ, tỉnh Quảng Trị", "lat": 17.47163, "lon": 106.62405, "gio": "Cả ngày", "dienthoai": "", "gia": "Miễn phí", "mota": "Phế tích tháp chuông nhà thờ Công giáo (1886) bị bom đánh sập năm 1965 — chứng tích chiến tranh bên sông Nhật Lệ."}, {"loai": "Điểm du lịch", "ten": "Tượng đài Mẹ Suốt", "dia_chi": "Đường Quách Xuân Kỳ, phường Đồng Hới, tỉnh Quảng Trị", "lat": 17.46545, "lon": 106.62706, "gio": "Cả ngày", "dienthoai": "", "gia": "Miễn phí", "mota": "Tượng đài cao 7m vinh danh Mẹ Nguyễn Thị Suốt — người chèo đò đưa bộ đội, thương binh qua sông Nhật Lệ năm xưa."}, {"loai": "Điểm du lịch", "ten": "Nghĩa trang liệt sĩ quốc gia Trường Sơn", "dia_chi": "Đồi Bến Tắt, xã Linh Trường (nay xã Cồn Tiên), tỉnh Quảng Trị", "lat": 16.95474, "lon": 106.95291, "gio": "7:00–17:00 hàng ngày", "dienthoai": "0233 3883 318", "gia": "Miễn phí", "mota": "Nơi quy tập hơn 10.000 phần mộ liệt sĩ tuyến đường Trường Sơn — địa chỉ đỏ tri ân thế hệ cha anh."}, {"loai": "Điểm du lịch", "ten": "Bãi biển Cửa Việt", "dia_chi": "Thôn Tân Lợi, xã Gio Việt (huyện Gio Linh cũ), tỉnh Quảng Trị", "lat": 16.91368, "lon": 107.18754, "gio": "Cả ngày", "dienthoai": "", "gia": "Miễn phí", "mota": "Bãi tắm rộng, nước trong, cát thoai thoải với rặng dương xanh — bãi biển nổi tiếng của phía Nam Quảng Trị."}, {"loai": "Gọi xe", "ten": "Taxi Mai Linh Quảng Trị", "dia_chi": "Đường Phan Đình Giót, phường Đông Lương, Đông Hà, tỉnh Quảng Trị", "lat": 16.78456, "lon": 107.10865, "gio": "24/7", "dienthoai": "1055 (toàn quốc); 0233 3 52 52 52 (Quảng Trị)", "gia": "Tính theo đồng hồ", "mota": "Hãng taxi lớn nhất tại Đông Hà: xe 4–7 chỗ, phục vụ nhanh nội đô và đi tỉnh."}, {"loai": "Gọi xe", "ten": "Taxi Lê Nguyên", "dia_chi": "Đông Hà, tỉnh Quảng Trị", "lat": 16.82337, "lon": 107.10101, "gio": "24/7", "dienthoai": "0233 3 68 68 68", "gia": "Tính theo đồng hồ", "mota": "Hãng taxi địa phương tại Quảng Trị cũ, phục vụ 24/7 mọi tuyến; chưa xác minh được địa chỉ văn phòng cụ thể."}, {"loai": "Gọi xe", "ten": "Taxi Đồng Hới", "dia_chi": "TP Đồng Hới, tỉnh Quảng Trị", "lat": 17.46883, "lon": 106.59975, "gio": "24/7", "dienthoai": "0232 3 83 83 83", "gia": "Tính theo đồng hồ", "mota": "Hãng taxi phủ sóng Đồng Hới: đưa đón sân bay, Phong Nha và đi tỉnh; tọa độ chỉ mang tính tham khảo trung tâm thành phố."}, {"loai": "Gọi xe", "ten": "Taxi Quảng Bình", "dia_chi": "TP Đồng Hới, tỉnh Quảng Trị", "lat": 17.4633, "lon": 106.62389, "gio": "24/7", "dienthoai": "0232 3 82 82 82", "gia": "Tính theo đồng hồ", "mota": "Hãng taxi Đồng Hới (xe trắng, logo xanh lá): phục vụ nội thành và liên tỉnh; tọa độ chỉ mang tính tham khảo trung tâm thành phố."}, {"loai": "Gọi xe", "ten": "Xe điện du lịch Đồng Hới", "dia_chi": "Dọc đường Trương Pháp và các tuyến phố nội thành Đồng Hới, tỉnh Quảng Trị", "lat": 17.48209, "lon": 106.62549, "gio": "Cả ngày (đón khách dọc tuyến biển)", "dienthoai": "0915 391 651; 0976 979 978; 0934 795 777", "gia": "200.000–300.000đ/giờ hoặc 350.000–400.000đ/chuyến", "mota": "Xe điện thoáng mát tham quan Nhật Lệ, nhà thờ Tam Tòa, tượng đài Mẹ Suốt, Quảng Bình Quan... nên thỏa thuận tuyến và giá trước khi đi."}, {"loai": "Gọi xe", "ten": "Thuê xe tự lái / có lái Thái Sơn", "dia_chi": "443 Lý Thánh Tông, Đồng Hới, tỉnh Quảng Trị", "lat": 17.50012, "lon": 106.59093, "gio": "24/7 (kể cả lễ, Tết)", "dienthoai": "", "gia": "Theo loại xe 4–35 chỗ, tự lái hoặc có lái", "mota": "Công ty TM Du lịch Thái Sơn: cho thuê xe du lịch 4–35 chỗ tự lái/có lái, giao xe tận nơi, thủ tục nhanh gọn."}];
-var map = L.map("map").setView([17.2, 106.45], 9.0);
-var gStreet = L.tileLayer("https://{s}.google.com/vt/lyrs=m&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
+var INIT_VIEW = [[17.2, 106.45], 9.0];
+var PROVINCE_SLUG = "quang-tri";
+var PROVINCE_NAME = "Quảng Trị";
+
+try {
+  var recent = JSON.parse(localStorage.getItem("vn_travel_recent") || "[]");
+  recent = recent.filter(function(x){ return x.slug !== PROVINCE_SLUG; });
+  recent.unshift({ slug: PROVINCE_SLUG, name: PROVINCE_NAME });
+  if (recent.length > 5) recent = recent.slice(0, 5);
+  localStorage.setItem("vn_travel_recent", JSON.stringify(recent));
+} catch (e) {}
+
+var map = L.map("map").setView(INIT_VIEW[0], INIT_VIEW[1]);
 var gHybrid = L.tileLayer("https://{s}.google.com/vt/lyrs=y&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
+var gStreet = L.tileLayer("https://{s}.google.com/vt/lyrs=m&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
 var gTerrain = L.tileLayer("https://{s}.google.com/vt/lyrs=p&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
 var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"OpenStreetMap"});
 var gTraffic = L.tileLayer("https://{s}.google.com/vt/lyrs=h,traffic&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
+
 gHybrid.addTo(map);
 gTraffic.addTo(map);
-var ICONS = {"Nhà hàng": "🍽️", "Cà phê": "☕", "Khách sạn": "🏨", "Điểm du lịch": "🏞️", "Gọi xe": "🚕"};
-var BADGES = {"Nhà hàng": "nh", "Cà phê": "cf", "Khách sạn": "ks", "Điểm du lịch": "dl", "Gọi xe": "gx"};
+
+L.control.layers(
+  {
+    "🛰️ Vệ tinh + Tên đường": gHybrid,
+    "🗺️ Bản đồ đường": gStreet,
+    "⛰️ Địa hình": gTerrain,
+    "🌍 OpenStreetMap": osm
+  },
+  {
+    "🚦 Giao thông trực tiếp": gTraffic
+  },
+  { position: "topright", collapsed: true }
+).addTo(map);
+
+var ICONS = {"Nhà hàng": "🍽️", "Khách sạn": "🏨", "Cà phê": "☕", "Gọi xe": "🚕", "Điểm du lịch": "🏞️"};
+var BADGES = {"Nhà hàng": "nh", "Khách sạn": "ks", "Cà phê": "cf", "Gọi xe": "gx", "Điểm du lịch": "dl"};
+
+function stripVN(s){
+  return String(s == null ? "" : s)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase();
+}
 function iconFor(loai){
-  var e = ICONS[loai] || "\uD83D\uDCCD";
-  return L.divIcon({className:"", html:'<div class="poi-icon">'+e+'</div>', iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-14]});
+  var e = ICONS[loai] || "📍";
+  return L.divIcon({className:"", html:'<div class="poi-icon">'+e+'</div>', iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-15]});
 }
-function badgeCls(loai){
-  return BADGES[loai] || "xx";
+function badgeCls(loai){ return BADGES[loai] || "xx"; }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function haversineKm(lat1, lon1, lat2, lon2){
+  var R = 6371, dLat = (lat2-lat1)*Math.PI/180, dLon = (lon2-lon1)*Math.PI/180;
+  var a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
 }
-function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function popupHtml(d){
+function fmtDist(km){
+  if (km == null) return "";
+  return km < 1 ? Math.round(km * 1000) + " m" : km.toFixed(1) + " km";
+}
+
+var userPos = null;
+var userMarker = null;
+
+function popupHtml(d, distKm){
   var h = '<h3>'+esc(d.ten)+'</h3>';
-  h += '<div><span class="badge '+badgeCls(d.loai)+'">'+esc(d.loai)+'</span></div>';
-  h += '<div>\uD83D\uDCCD '+esc(d.dia_chi)+'</div>';
-  if(d.gio) h += '<div>\uD83D\uDD50 '+esc(d.gio)+'</div>';
-  if(d.dienthoai) h += '<div>\uD83D\uDCDE <a href="tel:'+esc(d.dienthoai.replace(/[ .]/g,""))+'">'+esc(d.dienthoai)+'</a></div>';
-  if(d.gia) h += '<div>\uD83D\uDCB0 '+esc(d.gia)+'</div>';
-  if(d.mota) h += '<div style="margin-top:4px;color:#444;">'+esc(d.mota)+'</div>';
+  h += '<div class="popup-row"><span class="badge '+badgeCls(d.loai)+'">'+esc(d.loai)+'</span>';
+  if (distKm != null) h += '<span class="dist-tag">Cách bạn '+fmtDist(distKm)+'</span>';
+  h += '</div>';
+  h += '<div class="popup-row">📍 '+esc(d.dia_chi)+'</div>';
+  if(d.gio) h += '<div class="popup-row">🕐 '+esc(d.gio)+'</div>';
+  if(d.dienthoai) h += '<div class="popup-row">📞 <a href="tel:'+esc(d.dienthoai.replace(/[ .]/g,""))+'">'+esc(d.dienthoai)+'</a></div>';
+  if(d.gia) h += '<div class="popup-row">💰 '+esc(d.gia)+'</div>';
+  if(d.mota) h += '<div class="popup-row" style="margin-top:6px;color:#334155;">'+esc(d.mota)+'</div>';
   h += '<div class="btns">';
-  h += '<a class="gm" target="_blank" href="https://www.google.com/maps/search/?api=1&query='+d.lat+','+d.lon+'">M\u1edf tr\u00ean Google Maps</a>';
-  h += '<a class="dir" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination='+d.lat+','+d.lon+'">D\u1eabn \u0111\u01b0\u1eddng t\u1edbi \u0111\u00e2y</a>';
-  if(d.dienthoai) h += '<a class="tel" href="tel:'+esc(d.dienthoai.replace(/[ .]/g,""))+'">G\u1ecdi \u0111i\u1ec7n</a>';
+  h += '<a class="gm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+d.lat+','+d.lon+'">Google Maps</a>';
+  h += '<a class="dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+d.lat+','+d.lon+'">Chỉ đường</a>';
+  if(d.dienthoai) h += '<a class="tel" href="tel:'+esc(d.dienthoai.replace(/[ .]/g,""))+'">Gọi điện</a>';
   h += '</div>';
   return h;
 }
+
 var markers = [];
 var listEl = document.getElementById("list");
+var searchEl = document.getElementById("search");
+var clearSearchEl = document.getElementById("clearSearch");
 var curFilter = "all";
+var selectedEl = null;
+
 function render(){
   listEl.innerHTML = "";
   markers.forEach(function(m){ map.removeLayer(m); });
   markers = [];
-  var q = document.getElementById("search").value.toLowerCase();
-  var shown = 0;
-  DATA.forEach(function(d, i){
+  var q = stripVN(searchEl.value.trim());
+  clearSearchEl.style.display = q ? "flex" : "none";
+
+  var items = [];
+  DATA.forEach(function(d){
     if(curFilter !== "all" && d.loai !== curFilter) return;
-    if(q && (d.ten+" "+d.dia_chi+" "+d.mota).toLowerCase().indexOf(q) < 0) return;
-    shown++;
+    if(q && stripVN(d.ten + " " + d.dia_chi + " " + d.mota + " " + d.loai).indexOf(q) < 0) return;
+    var distKm = userPos ? haversineKm(userPos.lat, userPos.lon, d.lat, d.lon) : null;
+    items.push({ d: d, distKm: distKm });
+  });
+
+  if (userPos) {
+    items.sort(function(a, b){ return a.distKm - b.distKm; });
+  }
+
+  document.getElementById("count").textContent = "Hiển thị " + items.length + "/" + DATA.length + " điểm" + (userPos ? " (gần nhất)" : "");
+
+  if (!items.length) {
+    listEl.innerHTML = '<div class="empty-msg">Không tìm thấy địa điểm phù hợp. Hãy thử từ khóa khác hoặc bấm "Tất cả".</div>';
+    return;
+  }
+
+  items.forEach(function(entry){
+    var d = entry.d;
     var mk = L.marker([d.lat, d.lon], {icon: iconFor(d.loai)}).addTo(map);
-    mk.bindPopup(popupHtml(d));
+    mk.bindPopup(popupHtml(d, entry.distKm));
     markers.push(mk);
     var div = document.createElement("div");
     div.className = "item";
-    div.innerHTML = '<div><span class="badge '+badgeCls(d.loai)+'">'+esc(d.loai)+'</span><span class="t">'+esc(d.ten)+'</span></div><div class="a">'+esc(d.dia_chi)+'</div>';
-    (function(m){ div.onclick = function(){ map.setView(m.getLatLng(), 16); m.openPopup(); }; })(mk);
+    div.innerHTML =
+      '<div class="item-head"><div><span class="badge '+badgeCls(d.loai)+'">'+esc(d.loai)+'</span><span class="t">'+esc(d.ten)+'</span></div>' +
+      (entry.distKm != null ? '<span class="dist-tag">'+fmtDist(entry.distKm)+'</span>' : '') +
+      '</div><div class="a">'+esc(d.dia_chi)+'</div>';
+    div.onclick = function(){
+      if (selectedEl) selectedEl.classList.remove("selected");
+      div.classList.add("selected");
+      selectedEl = div;
+      map.setView(mk.getLatLng(), 16, { animate: true });
+      mk.openPopup();
+    };
     listEl.appendChild(div);
   });
-  document.getElementById("count").textContent = "Hi\u1ec3n th\u1ecb "+shown+"/"+DATA.length+" \u0111\u1ecba \u0111i\u1ec3m";
 }
-document.getElementById("search").addEventListener("input", render);
+
+searchEl.addEventListener("input", render);
+clearSearchEl.addEventListener("click", function(){
+  searchEl.value = "";
+  searchEl.focus();
+  render();
+});
+
 var fbtns = document.querySelectorAll("#filters button");
 fbtns.forEach(function(b){
   b.addEventListener("click", function(){
@@ -789,8 +930,48 @@ fbtns.forEach(function(b){
     render();
   });
 });
+
+document.getElementById("fitBtn").addEventListener("click", function(){
+  if (markers.length) {
+    var group = L.featureGroup(markers);
+    map.fitBounds(group.getBounds().pad(0.08));
+  } else {
+    map.setView(INIT_VIEW[0], INIT_VIEW[1]);
+  }
+});
+
+var gpsBtn = document.getElementById("gpsBtn");
+gpsBtn.addEventListener("click", function(){
+  if (!navigator.geolocation) {
+    alert("Trình duyệt không hỗ trợ định vị GPS.");
+    return;
+  }
+  gpsBtn.textContent = "⏳ Đang định vị...";
+  navigator.geolocation.getCurrentPosition(function(pos){
+    userPos = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+    if (userMarker) map.removeLayer(userMarker);
+    userMarker = L.marker([userPos.lat, userPos.lon], {
+      icon: L.divIcon({ className: "", html: '<div class="user-dot"></div>', iconSize: [16,16], iconAnchor: [8,8] })
+    }).addTo(map).bindPopup("<strong>📍 Vị trí hiện tại của bạn</strong>");
+    map.setView([userPos.lat, userPos.lon], 13, { animate: true });
+    gpsBtn.textContent = "📍 Gần tôi";
+    gpsBtn.classList.add("active");
+    render();
+  }, function(){
+    gpsBtn.textContent = "📍 Gần tôi";
+    alert("Không thể lấy vị trí GPS. Vui lòng cho phép quyền truy cập vị trí trên trình duyệt.");
+  }, { enableHighAccuracy: true, timeout: 10000 });
+});
+
+var panelEl = document.getElementById("panel");
+var toggleBtn = document.getElementById("togglePanelBtn");
+toggleBtn.addEventListener("click", function(){
+  var collapsed = panelEl.classList.toggle("collapsed");
+  toggleBtn.textContent = collapsed ? "☰ Danh sách" : "✕ Thu gọn";
+  setTimeout(function(){ map.invalidateSize(); }, 180);
+});
+
 render();
-//]]>
 
 </script>
 </body>

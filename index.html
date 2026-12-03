@@ -3,198 +3,434 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bản đồ du lịch Việt Nam</title>
+<title>Bản đồ Du lịch Việt Nam — 34 Tỉnh/Thành & 1.872 Điểm Ăn–Ở–Chơi</title>
+<meta name="description" content="Bản đồ Web GIS du lịch Việt Nam gồm 34 tỉnh/thành phố với 1.872 địa điểm ăn uống, khách sạn, cà phê, gọi xe và điểm tham quan trên nền vệ tinh + giao thông.">
 <style>
- body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
- header{padding:28px 16px 12px;text-align:center}
- header h1{margin:0 0 6px;font-size:24px}
- header p{margin:0;color:#94a3b8;font-size:14px}
- .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:16px;max-width:900px;margin:0 auto}
- .card{background:#1e293b;border:1px solid #334155;border-radius:12px;padding:14px;text-decoration:none;color:#e2e8f0;display:block}
- .card:active{background:#273449}
- .name{font-weight:700;font-size:16px;margin-bottom:4px}
- .count{color:#38bdf8;font-size:13px;margin-bottom:6px}
- .hl{color:#94a3b8;font-size:12px;line-height:1.4}
- footer{text-align:center;color:#64748b;font-size:12px;padding:16px 16px 28px}
+  :root {
+    --bg: #f4f7f5;
+    --surface: #ffffff;
+    --surface-hover: #f0f9f4;
+    --border: #d5e2da;
+    --text: #112218;
+    --text-muted: #425a4c;
+    --primary: #145c36;
+    --primary-hover: #0e4628;
+    --primary-soft: #e4f3ea;
+    --accent: #b45309;
+    --accent-soft: #fef3c7;
+    --shadow: 0 2px 10px rgba(17, 34, 24, 0.06);
+    --shadow-hover: 0 8px 22px rgba(20, 92, 54, 0.14);
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    background: linear-gradient(135deg, #0f4c2c 0%, #196b3f 55%, #1d7a4a 100%);
+    color: #ffffff;
+    padding: 32px 16px 28px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(15, 76, 44, 0.2);
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 4.5vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  header p {
+    margin: 0 0 20px;
+    color: #dcfce7;
+    font-size: clamp(15px, 2.2vw, 17px);
+    font-weight: 500;
+  }
+  .search-wrap {
+    max-width: 620px;
+    margin: 0 auto;
+    position: relative;
+  }
+  #searchInput {
+    width: 100%;
+    padding: 15px 46px 15px 18px;
+    font-size: 17px;
+    border: 2px solid rgba(255,255,255,0.85);
+    border-radius: 14px;
+    background: #ffffff;
+    color: var(--text);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    outline: none;
+  }
+  #searchInput:focus {
+    border-color: #fde047;
+    box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.35);
+  }
+  #searchInput::placeholder { color: #64748b; }
+  #clearBtn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #1e293b;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  #clearBtn:hover { background: #cbd5e1; }
+
+  .toolbar {
+    max-width: 1120px;
+    margin: 18px auto 6px;
+    padding: 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .region-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tab-btn {
+    padding: 10px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    min-height: 44px;
+  }
+  .tab-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+  }
+  .summary-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .recent-section {
+    max-width: 1120px;
+    margin: 10px auto 0;
+    padding: 0 16px;
+    display: none;
+  }
+  .recent-box {
+    background: #fffbeb;
+    border: 1.5px solid #fcd34d;
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .recent-label {
+    font-weight: 700;
+    font-size: 14px;
+    color: #92400e;
+    margin-right: 4px;
+  }
+  .recent-chip {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1.5px solid #f59e0b;
+    color: #78350f;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .recent-chip:hover { background: #fef3c7; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 14px;
+    padding: 14px 16px 28px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    min-height: 118px;
+  }
+  .card:hover, .card:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    background: var(--surface-hover);
+    box-shadow: var(--shadow-hover);
+    outline: none;
+  }
+  .card-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .name {
+    font-weight: 800;
+    font-size: 18px;
+    color: #0d3b22;
+  }
+  .count {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .hl {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  .region-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .open-hint {
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--surface);
+    border: 1.5px dashed var(--border);
+    border-radius: 14px;
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    padding: 20px 16px 36px;
+    border-top: 1px solid var(--border);
+    background: #eaf0ec;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 24px 14px 22px; }
+    .grid { grid-template-columns: 1fr; gap: 10px; padding: 12px 14px 24px; }
+    .tab-btn { flex: 1 1 auto; text-align: center; padding: 10px 12px; font-size: 14px; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>🗺️ Bản đồ du lịch Việt Nam</h1>
-  <p>34 tỉnh/thành &bull; 1.872 điểm ăn–ở–chơi &bull; nền vệ tinh + giao thông</p>
+  <div class="header-inner">
+    <h1>🗺️ Bản đồ Du lịch Việt Nam</h1>
+    <p>34 tỉnh/thành &bull; 1.872 điểm Ăn – Ở – Cà phê – Gọi xe – Tham quan &bull; Vệ tinh &amp; Giao thông trực tiếp</p>
+    <div class="search-wrap">
+      <input id="searchInput" type="search" autocomplete="off" placeholder="Tìm tỉnh hoặc địa danh (VD: Gia Lai, Quy Nhơn, Đà Lạt, Sa Pa...)" aria-label="Tìm kiếm tỉnh thành hoặc địa danh">
+      <button id="clearBtn" type="button" title="Xóa tìm kiếm" aria-label="Xóa tìm kiếm">&times;</button>
+    </div>
+  </div>
 </header>
-<div class="grid">
-    <a class="card" href="quang-ninh.html">
-      <div class="name">Quảng Ninh</div>
-      <div class="count">55 điểm</div>
-      <div class="hl">Vịnh Hạ Long, Yên Tử, Trà Cổ</div>
-    </a>
-    <a class="card" href="ha-noi.html">
-      <div class="name">Hà Nội</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Hồ Gươm, Văn Miếu, phố cổ</div>
-    </a>
-    <a class="card" href="hai-phong.html">
-      <div class="name">Hải Phòng</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Cát Bà, Đồ Sơn, vịnh Lan Hạ</div>
-    </a>
-    <a class="card" href="hung-yen.html">
-      <div class="name">Hưng Yên</div>
-      <div class="count">57 điểm</div>
-      <div class="hl">Phố Hiến, chùa Keo, biển Đồng Châu</div>
-    </a>
-    <a class="card" href="ninh-binh.html">
-      <div class="name">Ninh Bình</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Tràng An, Tam Cốc, chùa Bái Đính</div>
-    </a>
-    <a class="card" href="thanh-hoa.html">
-      <div class="name">Thanh Hóa</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Sầm Sơn, Pù Luông, thành Nhà Hồ</div>
-    </a>
-    <a class="card" href="nghe-an.html">
-      <div class="name">Nghệ An</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Cửa Lò, Pù Mát, quê Bác</div>
-    </a>
-    <a class="card" href="ha-tinh.html">
-      <div class="name">Hà Tĩnh</div>
-      <div class="count">57 điểm</div>
-      <div class="hl">Thiên Cầm, Ngã ba Đồng Lộc</div>
-    </a>
-    <a class="card" href="lao-cai.html">
-      <div class="name">Lào Cai</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Sa Pa, Fansipan, Bắc Hà</div>
-    </a>
-    <a class="card" href="tuyen-quang.html">
-      <div class="name">Tuyên Quang</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Tân Trào, Na Hang, suối Mỹ Lâm</div>
-    </a>
-    <a class="card" href="cao-bang.html">
-      <div class="name">Cao Bằng</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Thác Bản Giốc, Pác Bó, hồ Thang Hen</div>
-    </a>
-    <a class="card" href="thai-nguyen.html">
-      <div class="name">Thái Nguyên</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Hồ Ba Bể, ATK Định Hóa, trà Tân Cương</div>
-    </a>
-    <a class="card" href="lang-son.html">
-      <div class="name">Lạng Sơn</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Động Tam Thanh, Mẫu Sơn, cửa khẩu Hữu Nghị</div>
-    </a>
-    <a class="card" href="son-la.html">
-      <div class="name">Sơn La</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Mộc Châu, Tà Xùa, nhà tù Sơn La</div>
-    </a>
-    <a class="card" href="phu-tho.html">
-      <div class="name">Phú Thọ</div>
-      <div class="count">57 điểm</div>
-      <div class="hl">Đền Hùng, đồi chè Long Cốc</div>
-    </a>
-    <a class="card" href="bac-ninh.html">
-      <div class="name">Bắc Ninh</div>
-      <div class="count">41 điểm</div>
-      <div class="hl">Đền Đô, chùa Phật Tích, Tây Yên Tử</div>
-    </a>
-    <a class="card" href="dien-bien.html">
-      <div class="name">Điện Biên</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Đồi A1, hầm Đờ Cát, A Pa Chải</div>
-    </a>
-    <a class="card" href="lai-chau.html">
-      <div class="name">Lai Châu</div>
-      <div class="count">54 điểm</div>
-      <div class="hl">Đèo Ô Quy Hồ, Sìn Hồ, Pu Sam Cáp</div>
-    </a>
-    <a class="card" href="hue.html">
-      <div class="name">Huế</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Đại Nội, lăng tẩm, đầm Lập An</div>
-    </a>
-    <a class="card" href="quang-tri.html">
-      <div class="name">Quảng Trị</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Thành Cổ, địa đạo Vịnh Mốc, Cửa Tùng</div>
-    </a>
-    <a class="card" href="da-nang.html">
-      <div class="name">Đà Nẵng</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Bà Nà, Ngũ Hành Sơn, cầu Rồng</div>
-    </a>
-    <a class="card" href="quang-ngai.html">
-      <div class="name">Quảng Ngãi</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Lý Sơn, Sa Huỳnh, Thiên Ấn</div>
-    </a>
-    <a class="card" href="gia-lai.html">
-      <div class="name">Gia Lai</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Biển Hồ, Chư Đăng Ya, thác Phú Cường</div>
-    </a>
-    <a class="card" href="dak-lak.html">
-      <div class="name">Đắk Lắk</div>
-      <div class="count">55 điểm</div>
-      <div class="hl">Buôn Đôn, hồ Lắk, Dray Nur</div>
-    </a>
-    <a class="card" href="lam-dong.html">
-      <div class="name">Lâm Đồng</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Đà Lạt, Tà Đùng, Mũi Né</div>
-    </a>
-    <a class="card" href="dong-nai.html">
-      <div class="name">Đồng Nai</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">Cát Tiên, Bửu Long, thác Giang Điền</div>
-    </a>
-    <a class="card" href="khanh-hoa.html">
-      <div class="name">Khánh Hòa</div>
-      <div class="count">56 điểm</div>
-      <div class="hl">VinWonders, Hòn Mun, vịnh Vĩnh Hy</div>
-    </a>
-    <a class="card" href="tp-hcm.html">
-      <div class="name">TP. Hồ Chí Minh</div>
-      <div class="count">54 điểm</div>
-      <div class="hl">Dinh Độc Lập, chợ Bến Thành, Củ Chi</div>
-    </a>
-    <a class="card" href="tay-ninh.html">
-      <div class="name">Tây Ninh</div>
-      <div class="count">51 điểm</div>
-      <div class="hl">Núi Bà Đen, Tòa Thánh, hồ Dầu Tiếng</div>
-    </a>
-    <a class="card" href="dong-thap.html">
-      <div class="name">Đồng Tháp</div>
-      <div class="count">61 điểm</div>
-      <div class="hl">Tràm Chim, làng hoa Sa Đéc, Gáo Giồng</div>
-    </a>
-    <a class="card" href="vinh-long.html">
-      <div class="name">Vĩnh Long</div>
-      <div class="count">55 điểm</div>
-      <div class="hl">Chợ nổi, cù lao An Bình</div>
-    </a>
-    <a class="card" href="can-tho.html">
-      <div class="name">Cần Thơ</div>
-      <div class="count">53 điểm</div>
-      <div class="hl">Chợ nổi Cái Răng, bến Ninh Kiều</div>
-    </a>
-    <a class="card" href="an-giang.html">
-      <div class="name">An Giang</div>
-      <div class="count">57 điểm</div>
-      <div class="hl">Núi Sam, rừng tràm Trà Sư</div>
-    </a>
-    <a class="card" href="ca-mau.html">
-      <div class="name">Cà Mau</div>
-      <div class="count">45 điểm</div>
-      <div class="hl">Đất Mũi, U Minh, Hòn Đá Bạc</div>
-    </a>
+
+<div class="toolbar">
+  <div class="region-tabs" role="tablist" aria-label="Lọc theo miền">
+    <button class="tab-btn active" data-region="all" type="button">Tất cả (34)</button>
+    <button class="tab-btn" data-region="bac" type="button">Miền Bắc (15)</button>
+    <button class="tab-btn" data-region="trung" type="button">Miền Trung &amp; Tây Nguyên (11)</button>
+    <button class="tab-btn" data-region="nam" type="button">Miền Nam (8)</button>
+  </div>
+  <div class="summary-text" id="summaryText">Đang hiển thị 34 tỉnh/thành (1.872 địa điểm)</div>
 </div>
-<footer>Dữ liệu tổng hợp từ nguồn web công cộng — giờ mở cửa, giá và số điện thoại nên kiểm tra lại trước chuyến đi.<br>Tọa độ một số điểm là ước tính.</footer>
+
+<div class="recent-section" id="recentSection">
+  <div class="recent-box" id="recentBox"></div>
+</div>
+
+<main class="grid" id="grid"></main>
+
+<footer>
+  <strong>Bản đồ Tra cứu Du lịch Việt Nam</strong> — Hoạt động mượt mà trên máy tính và điện thoại.<br>
+  Dữ liệu tổng hợp từ nguồn công cộng; giờ mở cửa, giá tham khảo và số điện thoại nên kiểm tra lại trước chuyến đi.
+</footer>
+
+<script>
+var PROVINCES = [
+  { slug: "quang-ninh", name: "Quảng Ninh", count: 55, region: "bac", regionLabel: "Miền Bắc", hl: "Vịnh Hạ Long, Yên Tử, Trà Cổ" },
+  { slug: "ha-noi", name: "Hà Nội", count: 56, region: "bac", regionLabel: "Miền Bắc", hl: "Hồ Gươm, Văn Miếu, phố cổ" },
+  { slug: "hai-phong", name: "Hải Phòng", count: 56, region: "bac", regionLabel: "Miền Bắc", hl: "Cát Bà, Đồ Sơn, vịnh Lan Hạ" },
+  { slug: "hung-yen", name: "Hưng Yên", count: 57, region: "bac", regionLabel: "Miền Bắc", hl: "Phố Hiến, chùa Keo, biển Đồng Châu" },
+  { slug: "ninh-binh", name: "Ninh Bình", count: 56, region: "bac", regionLabel: "Miền Bắc", hl: "Tràng An, Tam Cốc, chùa Bái Đính" },
+  { slug: "lao-cai", name: "Lào Cai", count: 56, region: "bac", regionLabel: "Miền Bắc", hl: "Sa Pa, Fansipan, Bắc Hà" },
+  { slug: "tuyen-quang", name: "Tuyên Quang", count: 56, region: "bac", regionLabel: "Miền Bắc", hl: "Tân Trào, Na Hang, suối Mỹ Lâm" },
+  { slug: "cao-bang", name: "Cao Bằng", count: 56, region: "bac", regionLabel: "Miền Bắc", hl: "Thác Bản Giốc, Pác Bó, hồ Thang Hen" },
+  { slug: "thai-nguyen", name: "Thái Nguyên", count: 56, region: "bac", regionLabel: "Miền Bắc", hl: "Hồ Ba Bể, ATK Định Hóa, trà Tân Cương" },
+  { slug: "lang-son", name: "Lạng Sơn", count: 56, region: "bac", regionLabel: "Miền Bắc", hl: "Động Tam Thanh, Mẫu Sơn, cửa khẩu Hữu Nghị" },
+  { slug: "son-la", name: "Sơn La", count: 56, region: "bac", regionLabel: "Miền Bắc", hl: "Mộc Châu, Tà Xùa, nhà tù Sơn La" },
+  { slug: "phu-tho", name: "Phú Thọ", count: 57, region: "bac", regionLabel: "Miền Bắc", hl: "Đền Hùng, đồi chè Long Cốc" },
+  { slug: "bac-ninh", name: "Bắc Ninh", count: 41, region: "bac", regionLabel: "Miền Bắc", hl: "Đền Đô, chùa Phật Tích, Tây Yên Tử" },
+  { slug: "dien-bien", name: "Điện Biên", count: 56, region: "bac", regionLabel: "Miền Bắc", hl: "Đồi A1, hầm Đờ Cát, A Pa Chải" },
+  { slug: "lai-chau", name: "Lai Châu", count: 54, region: "bac", regionLabel: "Miền Bắc", hl: "Đèo Ô Quy Hồ, Sìn Hồ, Pu Sam Cáp" },
+
+  { slug: "thanh-hoa", name: "Thanh Hóa", count: 56, region: "trung", regionLabel: "Miền Trung & Tây Nguyên", hl: "Sầm Sơn, Pù Luông, thành Nhà Hồ" },
+  { slug: "nghe-an", name: "Nghệ An", count: 56, region: "trung", regionLabel: "Miền Trung & Tây Nguyên", hl: "Cửa Lò, Pù Mát, quê Bác" },
+  { slug: "ha-tinh", name: "Hà Tĩnh", count: 57, region: "trung", regionLabel: "Miền Trung & Tây Nguyên", hl: "Thiên Cầm, Ngã ba Đồng Lộc" },
+  { slug: "quang-tri", name: "Quảng Trị", count: 56, region: "trung", regionLabel: "Miền Trung & Tây Nguyên", hl: "Thành Cổ, địa đạo Vịnh Mốc, Cửa Tùng" },
+  { slug: "hue", name: "Huế", count: 56, region: "trung", regionLabel: "Miền Trung & Tây Nguyên", hl: "Đại Nội, lăng tẩm, đầm Lập An" },
+  { slug: "da-nang", name: "Đà Nẵng", count: 56, region: "trung", regionLabel: "Miền Trung & Tây Nguyên", hl: "Bà Nà, Ngũ Hành Sơn, cầu Rồng, Hội An" },
+  { slug: "quang-ngai", name: "Quảng Ngãi", count: 56, region: "trung", regionLabel: "Miền Trung & Tây Nguyên", hl: "Lý Sơn, Sa Huỳnh, Thiên Ấn, Măng Đen" },
+  { slug: "gia-lai", name: "Gia Lai", count: 56, region: "trung", regionLabel: "Miền Trung & Tây Nguyên", hl: "Biển Hồ, Pleiku, Quy Nhơn, Kỳ Co, Eo Gió" },
+  { slug: "dak-lak", name: "Đắk Lắk", count: 55, region: "trung", regionLabel: "Miền Trung & Tây Nguyên", hl: "Buôn Đôn, hồ Lắk, Dray Nur, Gành Đá Đĩa" },
+  { slug: "khanh-hoa", name: "Khánh Hòa", count: 56, region: "trung", regionLabel: "Miền Trung & Tây Nguyên", hl: "Nha Trang, VinWonders, Hòn Mun, vịnh Vĩnh Hy" },
+  { slug: "lam-dong", name: "Lâm Đồng", count: 56, region: "trung", regionLabel: "Miền Trung & Tây Nguyên", hl: "Đà Lạt, Tà Đùng, Mũi Né" },
+
+  { slug: "dong-nai", name: "Đồng Nai", count: 56, region: "nam", regionLabel: "Miền Nam", hl: "Cát Tiên, Bửu Long, thác Giang Điền" },
+  { slug: "tp-hcm", name: "TP. Hồ Chí Minh", count: 54, region: "nam", regionLabel: "Miền Nam", hl: "Dinh Độc Lập, chợ Bến Thành, Củ Chi, Vũng Tàu" },
+  { slug: "tay-ninh", name: "Tây Ninh", count: 51, region: "nam", regionLabel: "Miền Nam", hl: "Núi Bà Đen, Tòa Thánh, hồ Dầu Tiếng" },
+  { slug: "dong-thap", name: "Đồng Tháp", count: 61, region: "nam", regionLabel: "Miền Nam", hl: "Tràm Chim, làng hoa Sa Đéc, Gáo Giồng" },
+  { slug: "vinh-long", name: "Vĩnh Long", count: 55, region: "nam", regionLabel: "Miền Nam", hl: "Chợ nổi, cù lao An Bình" },
+  { slug: "can-tho", name: "Cần Thơ", count: 53, region: "nam", regionLabel: "Miền Nam", hl: "Chợ nổi Cái Răng, bến Ninh Kiều" },
+  { slug: "an-giang", name: "An Giang", count: 57, region: "nam", regionLabel: "Miền Nam", hl: "Núi Sam, rừng tràm Trà Sư, Phú Quốc" },
+  { slug: "ca-mau", name: "Cà Mau", count: 45, region: "nam", regionLabel: "Miền Nam", hl: "Đất Mũi, U Minh, Hòn Đá Bạc" }
+];
+
+function stripVN(str) {
+  return String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase();
+}
+
+var curRegion = "all";
+var gridEl = document.getElementById("grid");
+var searchInput = document.getElementById("searchInput");
+var clearBtn = document.getElementById("clearBtn");
+var summaryText = document.getElementById("summaryText");
+
+function saveRecent(slug, name) {
+  try {
+    var list = JSON.parse(localStorage.getItem("vn_travel_recent") || "[]");
+    list = list.filter(function(item){ return item.slug !== slug; });
+    list.unshift({ slug: slug, name: name });
+    if (list.length > 5) list = list.slice(0, 5);
+    localStorage.setItem("vn_travel_recent", JSON.stringify(list));
+  } catch (e) {}
+}
+
+function renderRecent() {
+  try {
+    var list = JSON.parse(localStorage.getItem("vn_travel_recent") || "[]");
+    var sec = document.getElementById("recentSection");
+    var box = document.getElementById("recentBox");
+    if (!list.length) { sec.style.display = "none"; return; }
+    sec.style.display = "block";
+    box.innerHTML = '<span class="recent-label">⏱️ Vừa xem gần đây:</span>' + list.map(function(item){
+      return '<a class="recent-chip" href="' + item.slug + '.html">' + item.name + '</a>';
+    }).join("");
+  } catch (e) {}
+}
+
+function render() {
+  var q = stripVN(searchInput.value.trim());
+  clearBtn.style.display = q ? "flex" : "none";
+  var filtered = PROVINCES.filter(function(p) {
+    if (curRegion !== "all" && p.region !== curRegion) return false;
+    if (!q) return true;
+    return stripVN(p.name + " " + p.hl + " " + p.regionLabel).indexOf(q) >= 0;
+  });
+
+  var totalPoints = filtered.reduce(function(sum, p){ return sum + p.count; }, 0);
+  summaryText.textContent = "Đang hiển thị " + filtered.length + "/34 tỉnh/thành (" + totalPoints.toLocaleString("vi-VN") + " địa điểm)";
+
+  if (!filtered.length) {
+    gridEl.innerHTML = '<div class="empty-state">Không tìm thấy tỉnh/thành hoặc địa danh phù hợp với <strong>"' + searchInput.value.replace(/</g,"&lt;") + '"</strong>.<br>Hãy thử từ khóa khác (ví dụ: Gia Lai, Đà Lạt, Sa Pa, Quy Nhơn).</div>';
+    return;
+  }
+
+  gridEl.innerHTML = filtered.map(function(p) {
+    return '<a class="card" href="' + p.slug + '.html" data-slug="' + p.slug + '" data-name="' + p.name + '">' +
+      '<div>' +
+        '<div class="card-top"><div class="name">' + p.name + '</div><span class="count">' + p.count + ' điểm</span></div>' +
+        '<div class="hl">' + p.hl + '</div>' +
+      '</div>' +
+      '<div class="region-tag"><span>' + p.regionLabel + '</span><span class="open-hint">Mở bản đồ →</span></div>' +
+    '</a>';
+  }).join("");
+
+  gridEl.querySelectorAll(".card").forEach(function(a) {
+    a.addEventListener("click", function() {
+      saveRecent(a.getAttribute("data-slug"), a.getAttribute("data-name"));
+    });
+  });
+}
+
+document.querySelectorAll(".tab-btn").forEach(function(btn) {
+  btn.addEventListener("click", function() {
+    document.querySelectorAll(".tab-btn").forEach(function(b){ b.classList.remove("active"); });
+    btn.classList.add("active");
+    curRegion = btn.getAttribute("data-region");
+    render();
+  });
+});
+
+searchInput.addEventListener("input", render);
+clearBtn.addEventListener("click", function() {
+  searchInput.value = "";
+  searchInput.focus();
+  render();
+});
+
+renderRecent();
+render();
+</script>
 </body>
 </html>

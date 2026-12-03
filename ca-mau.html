@@ -1,12 +1,10 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="vi" lang="vi">
+<!DOCTYPE html>
+<html lang="vi">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Bản đồ Bản đồ du lịch Cà Mau</title>
-<style type="text/css">
-/*<![CDATA[*/
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bản đồ du lịch Cà Mau</title>
+<style>
 /* required styles */
 
 .leaflet-pane,
@@ -668,117 +666,261 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		print-color-adjust: exact;
 		}
 	}
-html,body{margin:0;padding:0;height:100%;font-family:Arial,Helvetica,sans-serif;}
-#wrap{display:flex;height:100vh;}
-#panel{width:330px;min-width:330px;background:#fff;border-right:1px solid #ddd;display:flex;flex-direction:column;z-index:1000;}
-#panel h2{margin:0;padding:12px 14px;background:#1F6F3B;color:#fff;font-size:16px;}
-#panel .sub{padding:8px 14px;font-size:12px;color:#555;border-bottom:1px solid #eee;}
-#search{margin:10px 14px 4px;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:14px;}
-#filters{display:flex;gap:6px;padding:8px 14px;flex-wrap:wrap;}
-#filters button{flex:1;padding:7px 4px;border:1px solid #1F6F3B;background:#fff;color:#1F6F3B;border-radius:6px;font-size:13px;cursor:pointer;white-space:nowrap;}
-#filters button.active{background:#1F6F3B;color:#fff;}
-#list{flex:1;overflow-y:auto;padding:0 0 10px;}
-.item{padding:9px 14px;border-bottom:1px solid #f0f0f0;cursor:pointer;}
-.item:hover{background:#f4f9f5;}
-.item .t{font-weight:bold;font-size:14px;}
-.item .a{font-size:12px;color:#666;margin-top:2px;}
-.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;color:#fff;margin-right:6px;}
-.badge.nh{background:#e67e22;} .badge.ks{background:#2980b9;} .badge.dl{background:#27ae60;} .badge.cf{background:#8e5a2b;} .badge.xx{background:#7f8c8d;}
+
+
+:root{
+  --primary:#145c36;
+  --primary-dark:#0e4628;
+  --primary-soft:#e8f5ee;
+  --bg:#f5f8f6;
+  --surface:#ffffff;
+  --border:#d5e2da;
+  --text:#112218;
+  --muted:#475569;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;height:100%;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);}
+#wrap{display:flex;height:100vh;width:100vw;overflow:hidden;}
+#panel{width:370px;min-width:350px;background:var(--surface);border-right:1.5px solid var(--border);display:flex;flex-direction:column;z-index:1000;box-shadow:2px 0 12px rgba(0,0,0,.08);}
+.panel-header{background:linear-gradient(135deg,#0f4c2c,#196b3f);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;}
+.back-btn{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.35);white-space:nowrap;transition:background .15s;}
+.back-btn:hover{background:rgba(255,255,255,.3);}
+.panel-title{margin:0;font-size:17px;font-weight:800;line-height:1.25;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#togglePanelBtn{display:none;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.sub-bar{padding:8px 14px;font-size:13px;font-weight:600;color:var(--muted);border-bottom:1px solid #e6eee9;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f8fbf9;}
+.tool-btns{display:flex;gap:6px;}
+.tool-btn{border:1.5px solid var(--primary);background:#fff;color:var(--primary);border-radius:7px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.tool-btn:hover,.tool-btn.active{background:var(--primary);color:#fff;}
+.search-box{position:relative;margin:10px 14px 6px;}
+#search{width:100%;padding:11px 36px 11px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:15px;color:var(--text);outline:none;}
+#search:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(20,92,54,.15);}
+#clearSearch{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:none;border-radius:50%;background:#e2e8f0;color:#1e293b;font-size:16px;font-weight:700;cursor:pointer;display:none;align-items:center;justify-content:center;}
+#filters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 14px 10px;border-bottom:1px solid #e6eee9;}
+#filters button{padding:9px 4px;border:1.5px solid var(--primary);background:#fff;color:var(--primary);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s;}
+#filters button:hover{background:var(--primary-soft);}
+#filters button.active{background:var(--primary);color:#fff;}
+#list{flex:1;overflow-y:auto;padding:4px 0 14px;}
+.item{padding:11px 14px;border-bottom:1px solid #edf2ef;cursor:pointer;transition:background .12s;}
+.item:hover{background:#f0f9f4;}
+.item.selected{background:#e4f3ea;border-left:4px solid var(--primary);padding-left:10px;}
+.item-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px;}
+.item .t{font-weight:700;font-size:15px;color:#0f291a;line-height:1.35;}
+.item .a{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.4;}
+.dist-tag{font-size:12px;font-weight:700;color:#0369a1;background:#e0f2fe;padding:2px 7px;border-radius:999px;white-space:nowrap;}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;margin-right:6px;}
+.badge.nh{background:#d97706;}
+.badge.ks{background:#1d4ed8;}
+.badge.dl{background:#15803d;}
+.badge.cf{background:#7c2d12;}
+.badge.gx{background:#b91c1c;}
+.badge.xx{background:#475569;}
 #map{flex:1;height:100vh;}
-.poi-icon{font-size:22px;text-align:center;line-height:30px;width:30px;height:30px;background:#fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.4);}
-.leaflet-popup-content{font-size:13px;line-height:1.5;min-width:230px;}
-.leaflet-popup-content h3{margin:0 0 6px;font-size:15px;}
-.btns{margin-top:8px;}
-.btns a{display:inline-block;margin:3px 6px 0 0;padding:7px 12px;border-radius:6px;text-decoration:none;font-size:13px;color:#fff;}
-.btns a.gm{background:#1a73e8;} .btns a.dir{background:#1F6F3B;} .btns a.tel{background:#e67e22;}
+.poi-icon{font-size:20px;text-align:center;line-height:32px;width:32px;height:32px;background:#fff;border:2px solid #145c36;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.35);}
+.user-dot{width:16px;height:16px;background:#2563eb;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 6px rgba(37,99,235,.28);}
+.leaflet-popup-content{font-size:14px;line-height:1.55;min-width:250px;max-width:300px;}
+.leaflet-popup-content h3{margin:0 0 6px;font-size:16px;color:#0f291a;}
+.popup-row{margin:4px 0;color:#1e293b;}
+.btns{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;}
+.btns a{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700;color:#fff;}
+.btns a.gm{background:#1a73e8;}
+.btns a.dir{background:#145c36;}
+.btns a.tel{background:#c2410c;}
+.empty-msg{padding:24px 16px;text-align:center;color:var(--muted);font-size:14px;}
 @media (max-width:760px){
   #wrap{flex-direction:column;}
-  #panel{width:100%;min-width:0;max-height:42vh;border-right:none;border-bottom:1px solid #ddd;}
-  #map{height:58vh;}
+  #panel{width:100%;min-width:0;max-height:46vh;border-right:none;border-bottom:1.5px solid var(--border);}
+  #panel.collapsed{max-height:none;height:auto;}
+  #panel.collapsed .sub-bar,
+  #panel.collapsed .search-box,
+  #panel.collapsed #filters,
+  #panel.collapsed #list{display:none;}
+  #togglePanelBtn{display:inline-block;}
+  #map{flex:1;height:54vh;}
+  #panel.collapsed + #map{height:calc(100vh - 58px);}
 }
-/*]]>*/
+
 </style>
 </head>
 <body>
 <div id="wrap">
   <div id="panel">
-    <h2>🗺️ Bản đồ du lịch Cà Mau</h2>
-    <div class="sub" id="count"></div>
-    <input id="search" type="text" placeholder="Tìm tên, địa chỉ..." />
+    <div class="panel-header">
+      <a class="back-btn" href="index.html" title="Quay về danh sách 34 tỉnh/thành">← 34 Tỉnh</a>
+      <h2 class="panel-title">Bản đồ du lịch Cà Mau</h2>
+      <button id="togglePanelBtn" type="button">✕ Thu gọn</button>
+    </div>
+    <div class="sub-bar">
+      <span id="count"></span>
+      <div class="tool-btns">
+        <button id="gpsBtn" class="tool-btn" type="button" title="Định vị và sắp xếp điểm gần bạn nhất">📍 Gần tôi</button>
+        <button id="fitBtn" class="tool-btn" type="button" title="Xem toàn bộ bản đồ tỉnh">🎯 Toàn tỉnh</button>
+      </div>
+    </div>
+    <div class="search-box">
+      <input id="search" type="search" autocomplete="off" placeholder="Tìm tên quán, địa chỉ (có/không dấu)..." />
+      <button id="clearSearch" type="button" title="Xóa">&times;</button>
+    </div>
     <div id="filters">
-      <button data-f="all" class="active">Tất cả</button>
-      <button data-f="Nhà hàng">🍽️ Ăn</button>
-      <button data-f="Khách sạn">🏨 Ở</button>
-      <button data-f="Cà phê">☕ Cafe</button>
-      <button data-f="Điểm du lịch">🏞️ Chơi</button>
+      <button data-f="all" class="active" type="button">Tất cả</button>
+      <button data-f="Nhà hàng" type="button">🍽️ Ăn</button>
+      <button data-f="Khách sạn" type="button">🏨 Ở</button>
+      <button data-f="Cà phê" type="button">☕ Cafe</button>
+      <button data-f="Gọi xe" type="button">🚕 Gọi xe</button>
+      <button data-f="Điểm du lịch" type="button">🏞️ Chơi</button>
     </div>
     <div id="list"></div>
   </div>
   <div id="map"></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="text/javascript">
+<script>
 
-//<![CDATA[
 var DATA = [{"loai": "Nhà hàng", "ten": "Nhà hàng Cua Thứ Thiệt", "dia_chi": "57 Ngô Gia Tự, phường 5, tỉnh Cà Mau", "lat": 9.18428, "lon": 105.15798, "gio": "10:00–23:00 (T2–T6 từ 14:00)", "dienthoai": "", "gia": "300.000–450.000đ/kg cua đá rang muối", "mota": "Quán cua nổi tiếng, đặc sản cua Cà Mau, hải sản tươi."}, {"loai": "Nhà hàng", "ten": "Nhà hàng Sú Biển", "dia_chi": "264 Trần Hưng Đạo, phường 5, tỉnh Cà Mau", "lat": 9.18484, "lon": 105.16327, "gio": "", "dienthoai": "+84 944 620 422", "gia": "", "mota": "Nhà hàng hải sản được đánh giá cao tại TP Cà Mau."}, {"loai": "Nhà hàng", "ten": "Nhà hàng Biển Cà Mau", "dia_chi": "218 Trần Hưng Đạo, phường 5, tỉnh Cà Mau", "lat": 9.18423, "lon": 105.16218, "gio": "", "dienthoai": "+84 919 381 858", "gia": "", "mota": "Nhà hàng hải sản, chuyên bữa tối."}, {"loai": "Nhà hàng", "ten": "Nhà hàng King Cua", "dia_chi": "Phường Tân Thành, tỉnh Cà Mau", "lat": 9.19261, "lon": 105.17728, "gio": "", "dienthoai": "", "gia": "", "mota": "Nhà hàng cua, được đánh giá cao nhất nhóm hải sản tại Cà Mau."}, {"loai": "Nhà hàng", "ten": "Quán Hoàng Hổ", "dia_chi": "255 Trần Hưng Đạo, phường 5, tỉnh Cà Mau", "lat": 9.18496, "lon": 105.16275, "gio": "", "dienthoai": "", "gia": "", "mota": "Quán ăn địa phương đông khách tại TP Cà Mau."}, {"loai": "Nhà hàng", "ten": "Nhà hàng Tân Tân", "dia_chi": "Nguyễn Đình Chiểu, phường 8, tỉnh Cà Mau", "lat": 9.16374, "lon": 105.14386, "gio": "", "dienthoai": "", "gia": "", "mota": "Chả mực Đất Mũi và các món đặc sản Cà Mau."}, {"loai": "Nhà hàng", "ten": "Quán Thắng Bơm (Thằng Bờm?)", "dia_chi": "Nguyễn Trãi, phường 9, tỉnh Cà Mau", "lat": 9.19269, "lon": 105.15103, "gio": "", "dienthoai": "", "gia": "", "mota": "Nguồn web ghi 'Thắng Bơm' (cua đá rang muối); geocode trả 'Quán Nghêu Ốc Thằng Bờm' — tên hơi khác, cần kiểm tra lại."}, {"loai": "Nhà hàng", "ten": "Bánh Tằm Cari Cay Đạo 484", "dia_chi": "Bùi Thị Xuân, phường 4, tỉnh Cà Mau", "lat": 9.18276, "lon": 105.14841, "gio": "", "dienthoai": "", "gia": "", "mota": "Bánh tằm cari cay — món ăn sáng đặc trưng Cà Mau."}, {"loai": "Nhà hàng", "ten": "Bún Bò Cay Kim Cương", "dia_chi": "598 Trần Phú, phường 7, tỉnh Cà Mau (khu vực Bạc Liêu cũ)", "lat": 9.30655, "lon": 105.72071, "gio": "", "dienthoai": "+84 913 091 311", "gia": "", "mota": "Bún bò cay — món đặc trưng Bạc Liêu. Vị trí chính xác nhưng nằm NGOÀI bounds lịch quét đặt (lon > 105.6) — xem xét nới bounds phía đông."}, {"loai": "Nhà hàng", "ten": "Bánh Xèo A Mật", "dia_chi": "Xã Hiệp Thành, tỉnh Cà Mau (khu vực Bạc Liêu cũ)", "lat": 9.223, "lon": 105.74633, "gio": "", "dienthoai": "", "gia": "", "mota": "Bánh xèo Bạc Liêu đông khách. Vị trí chính xác nhưng NGOÀI bounds (lon > 105.6)."}, {"loai": "Nhà hàng", "ten": "Nhà hàng Gia Lạc", "dia_chi": "Phường 2, tỉnh Cà Mau (khu vực Bạc Liêu cũ)", "lat": 9.27347, "lon": 105.72408, "gio": "", "dienthoai": "", "gia": "", "mota": "Nhà hàng được đánh giá rất cao tại Bạc Liêu. Vị trí chính xác nhưng NGOÀI bounds (lon > 105.6)."}, {"loai": "Nhà hàng", "ten": "Quán 257", "dia_chi": "84 Phan Ngọc Hiển, phường 2, tỉnh Cà Mau", "lat": 9.18216, "lon": 105.14747, "gio": "", "dienthoai": "", "gia": "", "mota": "Quán ăn trong top gợi ý của du khách tại TP Cà Mau."}, {"loai": "Nhà hàng", "ten": "Quán Cơm Phượng 76", "dia_chi": "76 Nguyễn Hữu Lễ, phường 2, tỉnh Cà Mau", "lat": 9.18145, "lon": 105.14614, "gio": "", "dienthoai": "", "gia": "", "mota": "Cơm tấm, bánh tằm, miến — quán cơm bình dân địa phương."}, {"loai": "Nhà hàng", "ten": "Nhà hàng Thăng Long Đất Mũi", "dia_chi": "Xã Đất Mũi, huyện Ngọc Hiển, tỉnh Cà Mau", "lat": 8.57056, "lon": 104.82508, "gio": "", "dienthoai": "", "gia": "", "mota": "Nhà hàng tại khu Đất Mũi phục vụ khách du lịch. Vị trí chính xác nhưng NGOÀI bounds phía nam (lat < 8.9) — giữ tham khảo cho vùng cực Nam."}, {"loai": "Khách sạn", "ten": "Mường Thanh Luxury Cà Mau Hotel", "dia_chi": "Đỗ Thừa Luông, phường 1, tỉnh Cà Mau", "lat": 9.1933, "lon": 105.13435, "gio": "", "dienthoai": "", "gia": "từ ~1.000.000đ/đêm", "mota": "Khách sạn 5 sao, được đánh giá tốt nhất TP Cà Mau."}, {"loai": "Khách sạn", "ten": "Anh Nguyệt Hotel", "dia_chi": "207 Phan Ngọc Hiển, phường 6, tỉnh Cà Mau", "lat": 9.17509, "lon": 105.15751, "gio": "", "dienthoai": "", "gia": "~700.000đ/đêm (nguồn web)", "mota": "Khách sạn 3 sao có nhà hàng, hồ bơi, karaoke."}, {"loai": "Khách sạn", "ten": "THƯ DUY Resort", "dia_chi": "323 Lý Thường Kiệt, phường 6, tỉnh Cà Mau", "lat": 9.1649, "lon": 105.21961, "gio": "", "dienthoai": "", "gia": "", "mota": "Resort có hồ bơi ngoài trời, sân vườn. Geocode khớp đúng địa chỉ nhưng chưa khớp tên — cần kiểm tra lại."}, {"loai": "Khách sạn", "ten": "Ozon Hotel", "dia_chi": "Xã Hàm Rồng, huyện Năm Căn, tỉnh Cà Mau", "lat": 8.80312, "lon": 105.00505, "gio": "", "dienthoai": "", "gia": "", "mota": "Được nền tảng đặt phòng ghi nhận đặt nhiều; geocode định vị tại xã Hàm Rồng, huyện Năm Căn — NGOÀI bounds phía nam (lat < 8.9). Có thể là cơ sở ở Năm Căn, cần xác nhận."}, {"loai": "Khách sạn", "ten": "International Hotel (Quốc Tế)", "dia_chi": "179 Phan Ngọc Hiển, phường 6, tỉnh Cà Mau", "lat": 9.17495, "lon": 105.15701, "gio": "", "dienthoai": "", "gia": "", "mota": "Khách sạn Quốc Tế tại trung tâm TP Cà Mau."}, {"loai": "Khách sạn", "ten": "Khách sạn Á Đông 1", "dia_chi": "Phường 8, tỉnh Cà Mau", "lat": 9.16897, "lon": 105.1458, "gio": "", "dienthoai": "", "gia": "", "mota": "Khách sạn trong nhóm được du khách nhắc đến tại TP Cà Mau."}, {"loai": "Khách sạn", "ten": "Lucky Hotel", "dia_chi": "8 Phan Đình Phùng, phường 3, tỉnh Cà Mau (khu vực Bạc Liêu cũ)", "lat": 9.28755, "lon": 105.72693, "gio": "", "dienthoai": "", "gia": "", "mota": "Khách sạn tại trung tâm Bạc Liêu. Vị trí chính xác nhưng NGOÀI bounds (lon > 105.6)."}, {"loai": "Khách sạn", "ten": "Khách sạn Văn Khang", "dia_chi": "472 Trần Phú, phường 7, tỉnh Cà Mau (khu vực Bạc Liêu cũ)", "lat": 9.30226, "lon": 105.72119, "gio": "", "dienthoai": "", "gia": "", "mota": "Khách sạn sân thượng, wifi và đỗ xe miễn phí. Vị trí chính xác nhưng NGOÀI bounds (lon > 105.6)."}, {"loai": "Khách sạn", "ten": "Cosmo Stars Hotel Bạc Liêu", "dia_chi": "3 Trần Phú, phường 7, tỉnh Cà Mau (khu vực Bạc Liêu cũ)", "lat": 9.28833, "lon": 105.722, "gio": "", "dienthoai": "", "gia": "", "mota": "Khách sạn được đánh giá xuất sắc tại Bạc Liêu. Vị trí chính xác nhưng NGOÀI bounds (lon > 105.6)."}, {"loai": "Khách sạn", "ten": "Khách sạn Diamond Bạc Liêu", "dia_chi": "Phường 8, tỉnh Cà Mau (khu vực Bạc Liêu cũ)", "lat": 9.29298, "lon": 105.71936, "gio": "", "dienthoai": "", "gia": "", "mota": "Khách sạn tại Bạc Liêu. Vị trí chính xác nhưng NGOÀI bounds (lon > 105.6)."}, {"loai": "Cà phê", "ten": "Quán Cà Phê Đào Viên", "dia_chi": "2 Trần Hưng Đạo, phường 5, tỉnh Cà Mau", "lat": 9.17794, "lon": 105.15522, "gio": "", "dienthoai": "(0290) 3838 218", "gia": "", "mota": "Quán cà phê lâu đời, đông khách tại trung tâm TP Cà Mau."}, {"loai": "Cà phê", "ten": "CAFE HOME", "dia_chi": "Xã Lý Văn Lâm, tỉnh Cà Mau", "lat": 9.16081, "lon": 105.14159, "gio": "", "dienthoai": "", "gia": "", "mota": "Cà phê sân vườn, phù hợp làm việc laptop."}, {"loai": "Cà phê", "ten": "Coffee Koi 3", "dia_chi": "16 Bùi Thị Trường, phường 5, tỉnh Cà Mau", "lat": 9.18215, "lon": 105.15295, "gio": "", "dienthoai": "", "gia": "", "mota": "Quán cà phê được đánh giá cao, nhiều lượt review tại Cà Mau."}, {"loai": "Cà phê", "ten": "Huynh Huong Coffee", "dia_chi": "22 Bùi Thị Trường, phường 5, tỉnh Cà Mau", "lat": 9.17829, "lon": 105.15663, "gio": "", "dienthoai": "", "gia": "", "mota": "Quán cà phê đông khách tại trung tâm TP Cà Mau."}, {"loai": "Cà phê", "ten": "Cối Xay Gió Coffee & Tea", "dia_chi": "154 Ngô Quyền, phường 9, tỉnh Cà Mau", "lat": 9.18328, "lon": 105.14113, "gio": "", "dienthoai": "", "gia": "", "mota": "Cối Xay Gió Coffee & Tea — quán cà phê, trà được đánh giá tốt."}, {"loai": "Cà phê", "ten": "Coffee Trung Nguyên Legend Hoa Lư", "dia_chi": "Đường Hoa Lư, phường 9, tỉnh Cà Mau", "lat": 9.18313, "lon": 105.14208, "gio": "", "dienthoai": "", "gia": "", "mota": "Chi nhánh Trung Nguyên Legend tại TP Cà Mau."}, {"loai": "Cà phê", "ten": "Apollo Coffee", "dia_chi": "202 Bà Triệu, phường 3, tỉnh Cà Mau (khu vực Bạc Liêu cũ)", "lat": 9.28605, "lon": 105.72169, "gio": "", "dienthoai": "", "gia": "", "mota": "Quán cà phê được đánh giá tốt tại Bạc Liêu. Vị trí chính xác nhưng NGOÀI bounds (lon > 105.6)."}, {"loai": "Cà phê", "ten": "Cafe Công Tử Bạc Liêu", "dia_chi": "Đường vào KDL Sân Chim, phường Nhà Mát, tỉnh Cà Mau (khu vực Bạc Liêu cũ)", "lat": 9.2414, "lon": 105.71841, "gio": "", "dienthoai": "", "gia": "", "mota": "Quán cà phê gần khu du lịch Sân Chim Bạc Liêu. Vị trí chính xác nhưng NGOÀI bounds (lon > 105.6)."}, {"loai": "Điểm du lịch", "ten": "Mũi Cà Mau", "dia_chi": "Xã Đất Mũi, huyện Ngọc Hiển, tỉnh Cà Mau", "lat": 8.62306, "lon": 104.71, "gio": "", "dienthoai": "", "gia": "", "mota": "Mũi Cà Mau — cực Nam Tổ quốc, cột mốc tọa độ quốc gia GPS 0001. Geocode chỉ khớp cấp xã nên tọa độ lấy từ Wikipedia (8°37′23″N 104°42′36″E) — cần kiểm tra lại. NGOÀI bounds phía nam (lat < 8.9) — điểm BẮT BUỘC, nên nới bounds."}, {"loai": "Điểm du lịch", "ten": "Khu du lịch Đất Mũi", "dia_chi": "Xã Đất Mũi, huyện Ngọc Hiển, tỉnh Cà Mau", "lat": 8.59973, "lon": 104.75603, "gio": "", "dienthoai": "", "gia": "", "mota": "Khu du lịch Đất Mũi: mốc quốc gia, cột cờ Hà Nội, điểm cuối đường Hồ Chí Minh, tượng cua Cà Mau. Tọa độ là trung tâm xã Đất Mũi từ geocode (chỉ khớp cấp xã) — vị trí chính xác khu tham quan cần kiểm tra thêm. NGOÀI bounds phía nam — điểm BẮT BUỘC."}, {"loai": "Điểm du lịch", "ten": "Vườn quốc gia U Minh Hạ", "dia_chi": "Xã Khánh Lâm, huyện U Minh, tỉnh Cà Mau", "lat": 9.29292, "lon": 104.90276, "gio": "", "dienthoai": "", "gia": "", "mota": "Vườn quốc gia U Minh Hạ — rừng tràm ngập nước, hệ sinh thái đất ngập nước đặc trưng."}, {"loai": "Điểm du lịch", "ten": "Hòn Đá Bạc", "dia_chi": "Thị trấn Sông Đốc, huyện Trần Văn Thời, tỉnh Cà Mau", "lat": 9.0307, "lon": 104.8147, "gio": "", "dienthoai": "", "gia": "", "mota": "Hòn Đá Bạc — cụm đảo với đá granit xếp chồng hình thù kỳ lạ, di tích lịch sử cấp quốc gia."}, {"loai": "Điểm du lịch", "ten": "Nhà công tử Bạc Liêu", "dia_chi": "13 Điện Biên Phủ, phường 3, tỉnh Cà Mau (khu vực Bạc Liêu cũ)", "lat": 9.28383, "lon": 105.72359, "gio": "", "dienthoai": "", "gia": "", "mota": "Nhà công tử Bạc Liêu — dinh thự kiến trúc Pháp của Trần Trinh Huy. Vị trí chính xác nhưng NGOÀI bounds (lon > 105.6) — điểm BẮT BUỘC, nên nới bounds phía đông."}, {"loai": "Điểm du lịch", "ten": "Cánh đồng điện gió Bạc Liêu", "dia_chi": "Xã Vĩnh Trạch Đông, tỉnh Cà Mau (khu vực Bạc Liêu cũ)", "lat": 9.24362, "lon": 105.82182, "gio": "", "dienthoai": "", "gia": "", "mota": "Cánh đồng điện gió Bạc Liêu — 62 trụ tuabin cao 80m trên biển, ~200.000 lượt khách/năm. Vị trí chính xác nhưng NGOÀI bounds (lon > 105.6) — điểm BẮT BUỘC."}, {"loai": "Điểm du lịch", "ten": "Chùa Xiêm Cán", "dia_chi": "Xã Vĩnh Trạch Đông, tỉnh Cà Mau (khu vực Bạc Liêu cũ)", "lat": 9.25362, "lon": 105.79808, "gio": "", "dienthoai": "", "gia": "", "mota": "Chùa Xiêm Cán — chùa Khmer hơn 100 năm tuổi, kiến trúc Phật giáo Nam tông. Vị trí chính xác nhưng NGOÀI bounds (lon > 105.6) — điểm BẮT BUỘC."}, {"loai": "Điểm du lịch", "ten": "Đầm Thị Tường", "dia_chi": "Xã Phú Mỹ, huyện Phú Tân, tỉnh Cà Mau", "lat": 9.00476, "lon": 104.92075, "gio": "", "dienthoai": "", "gia": "", "mota": "Đầm Thị Tường — đầm nước tự nhiên lớn nhất đồng bằng sông Cửu Long."}, {"loai": "Điểm du lịch", "ten": "Khu du lịch biển Khai Long", "dia_chi": "Xã Đất Mũi, huyện Ngọc Hiển, tỉnh Cà Mau", "lat": 8.56693, "lon": 104.82872, "gio": "", "dienthoai": "", "gia": "", "mota": "Khu du lịch biển Khai Long — bãi biển cát tại vùng Đất Mũi. Vị trí chính xác nhưng NGOÀI bounds phía nam (lat < 8.9)."}, {"loai": "Điểm du lịch", "ten": "Quan Âm Phật Đài", "dia_chi": "Đường Ven Biển, phường Nhà Mát, tỉnh Cà Mau (khu vực Bạc Liêu cũ)", "lat": 9.20715, "lon": 105.73717, "gio": "", "dienthoai": "", "gia": "", "mota": "Quan Âm Phật Đài — điểm hành hương ven biển Bạc Liêu. Vị trí chính xác nhưng NGOÀI bounds (lon > 105.6)."}, {"loai": "Điểm du lịch", "ten": "Sân chim Bạc Liêu", "dia_chi": "Phường Nhà Mát, tỉnh Cà Mau (khu vực Bạc Liêu cũ)", "lat": 9.2415, "lon": 105.72701, "gio": "", "dienthoai": "", "gia": "", "mota": "Sân chim Bạc Liêu — khu bảo tồn chim tự nhiên. Vị trí chính xác nhưng NGOÀI bounds (lon > 105.6)."}, {"loai": "Điểm du lịch", "ten": "Nhà hát Cao Văn Lầu", "dia_chi": "Phường 1, tỉnh Cà Mau (khu vực Bạc Liêu cũ)", "lat": 9.29423, "lon": 105.72591, "gio": "", "dienthoai": "", "gia": "", "mota": "Nhà hát Cao Văn Lầu — kiến trúc hình nón lá, biểu tượng văn hóa Bạc Liêu. Vị trí chính xác nhưng NGOÀI bounds (lon > 105.6)."}, {"loai": "Điểm du lịch", "ten": "Công viên văn hóa Cà Mau", "dia_chi": "Phường 1, tỉnh Cà Mau", "lat": 9.18551, "lon": 105.13741, "gio": "", "dienthoai": "", "gia": "", "mota": "Công viên văn hóa thể thao — không gian xanh trung tâm TP Cà Mau."}];
-var map = L.map("map").setView([9.0, 105.3], 9.0);
-var gStreet = L.tileLayer("https://{s}.google.com/vt/lyrs=m&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
+var INIT_VIEW = [[9.0, 105.3], 9.0];
+var PROVINCE_SLUG = "ca-mau";
+var PROVINCE_NAME = "Cà Mau";
+
+try {
+  var recent = JSON.parse(localStorage.getItem("vn_travel_recent") || "[]");
+  recent = recent.filter(function(x){ return x.slug !== PROVINCE_SLUG; });
+  recent.unshift({ slug: PROVINCE_SLUG, name: PROVINCE_NAME });
+  if (recent.length > 5) recent = recent.slice(0, 5);
+  localStorage.setItem("vn_travel_recent", JSON.stringify(recent));
+} catch (e) {}
+
+var map = L.map("map").setView(INIT_VIEW[0], INIT_VIEW[1]);
 var gHybrid = L.tileLayer("https://{s}.google.com/vt/lyrs=y&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
+var gStreet = L.tileLayer("https://{s}.google.com/vt/lyrs=m&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
 var gTerrain = L.tileLayer("https://{s}.google.com/vt/lyrs=p&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
 var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"OpenStreetMap"});
 var gTraffic = L.tileLayer("https://{s}.google.com/vt/lyrs=h,traffic&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
+
 gHybrid.addTo(map);
 gTraffic.addTo(map);
-var ICONS = {"Nhà hàng": "🍽️", "Khách sạn": "🏨", "Cà phê": "☕", "Điểm du lịch": "🏞️"};
-var BADGES = {"Nhà hàng": "nh", "Khách sạn": "ks", "Cà phê": "cf", "Điểm du lịch": "dl"};
+
+L.control.layers(
+  {
+    "🛰️ Vệ tinh + Tên đường": gHybrid,
+    "🗺️ Bản đồ đường": gStreet,
+    "⛰️ Địa hình": gTerrain,
+    "🌍 OpenStreetMap": osm
+  },
+  {
+    "🚦 Giao thông trực tiếp": gTraffic
+  },
+  { position: "topright", collapsed: true }
+).addTo(map);
+
+var ICONS = {"Nhà hàng": "🍽️", "Khách sạn": "🏨", "Cà phê": "☕", "Gọi xe": "🚕", "Điểm du lịch": "🏞️"};
+var BADGES = {"Nhà hàng": "nh", "Khách sạn": "ks", "Cà phê": "cf", "Gọi xe": "gx", "Điểm du lịch": "dl"};
+
+function stripVN(s){
+  return String(s == null ? "" : s)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase();
+}
 function iconFor(loai){
-  var e = ICONS[loai] || "\uD83D\uDCCD";
-  return L.divIcon({className:"", html:'<div class="poi-icon">'+e+'</div>', iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-14]});
+  var e = ICONS[loai] || "📍";
+  return L.divIcon({className:"", html:'<div class="poi-icon">'+e+'</div>', iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-15]});
 }
-function badgeCls(loai){
-  return BADGES[loai] || "xx";
+function badgeCls(loai){ return BADGES[loai] || "xx"; }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function haversineKm(lat1, lon1, lat2, lon2){
+  var R = 6371, dLat = (lat2-lat1)*Math.PI/180, dLon = (lon2-lon1)*Math.PI/180;
+  var a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
 }
-function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function popupHtml(d){
+function fmtDist(km){
+  if (km == null) return "";
+  return km < 1 ? Math.round(km * 1000) + " m" : km.toFixed(1) + " km";
+}
+
+var userPos = null;
+var userMarker = null;
+
+function popupHtml(d, distKm){
   var h = '<h3>'+esc(d.ten)+'</h3>';
-  h += '<div><span class="badge '+badgeCls(d.loai)+'">'+esc(d.loai)+'</span></div>';
-  h += '<div>\uD83D\uDCCD '+esc(d.dia_chi)+'</div>';
-  if(d.gio) h += '<div>\uD83D\uDD50 '+esc(d.gio)+'</div>';
-  if(d.dienthoai) h += '<div>\uD83D\uDCDE <a href="tel:'+esc(d.dienthoai.replace(/[ .]/g,""))+'">'+esc(d.dienthoai)+'</a></div>';
-  if(d.gia) h += '<div>\uD83D\uDCB0 '+esc(d.gia)+'</div>';
-  if(d.mota) h += '<div style="margin-top:4px;color:#444;">'+esc(d.mota)+'</div>';
+  h += '<div class="popup-row"><span class="badge '+badgeCls(d.loai)+'">'+esc(d.loai)+'</span>';
+  if (distKm != null) h += '<span class="dist-tag">Cách bạn '+fmtDist(distKm)+'</span>';
+  h += '</div>';
+  h += '<div class="popup-row">📍 '+esc(d.dia_chi)+'</div>';
+  if(d.gio) h += '<div class="popup-row">🕐 '+esc(d.gio)+'</div>';
+  if(d.dienthoai) h += '<div class="popup-row">📞 <a href="tel:'+esc(d.dienthoai.replace(/[ .]/g,""))+'">'+esc(d.dienthoai)+'</a></div>';
+  if(d.gia) h += '<div class="popup-row">💰 '+esc(d.gia)+'</div>';
+  if(d.mota) h += '<div class="popup-row" style="margin-top:6px;color:#334155;">'+esc(d.mota)+'</div>';
   h += '<div class="btns">';
-  h += '<a class="gm" target="_blank" href="https://www.google.com/maps/search/?api=1&query='+d.lat+','+d.lon+'">M\u1edf tr\u00ean Google Maps</a>';
-  h += '<a class="dir" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination='+d.lat+','+d.lon+'">D\u1eabn \u0111\u01b0\u1eddng t\u1edbi \u0111\u00e2y</a>';
-  if(d.dienthoai) h += '<a class="tel" href="tel:'+esc(d.dienthoai.replace(/[ .]/g,""))+'">G\u1ecdi \u0111i\u1ec7n</a>';
+  h += '<a class="gm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+d.lat+','+d.lon+'">Google Maps</a>';
+  h += '<a class="dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+d.lat+','+d.lon+'">Chỉ đường</a>';
+  if(d.dienthoai) h += '<a class="tel" href="tel:'+esc(d.dienthoai.replace(/[ .]/g,""))+'">Gọi điện</a>';
   h += '</div>';
   return h;
 }
+
 var markers = [];
 var listEl = document.getElementById("list");
+var searchEl = document.getElementById("search");
+var clearSearchEl = document.getElementById("clearSearch");
 var curFilter = "all";
+var selectedEl = null;
+
 function render(){
   listEl.innerHTML = "";
   markers.forEach(function(m){ map.removeLayer(m); });
   markers = [];
-  var q = document.getElementById("search").value.toLowerCase();
-  var shown = 0;
-  DATA.forEach(function(d, i){
+  var q = stripVN(searchEl.value.trim());
+  clearSearchEl.style.display = q ? "flex" : "none";
+
+  var items = [];
+  DATA.forEach(function(d){
     if(curFilter !== "all" && d.loai !== curFilter) return;
-    if(q && (d.ten+" "+d.dia_chi+" "+d.mota).toLowerCase().indexOf(q) < 0) return;
-    shown++;
+    if(q && stripVN(d.ten + " " + d.dia_chi + " " + d.mota + " " + d.loai).indexOf(q) < 0) return;
+    var distKm = userPos ? haversineKm(userPos.lat, userPos.lon, d.lat, d.lon) : null;
+    items.push({ d: d, distKm: distKm });
+  });
+
+  if (userPos) {
+    items.sort(function(a, b){ return a.distKm - b.distKm; });
+  }
+
+  document.getElementById("count").textContent = "Hiển thị " + items.length + "/" + DATA.length + " điểm" + (userPos ? " (gần nhất)" : "");
+
+  if (!items.length) {
+    listEl.innerHTML = '<div class="empty-msg">Không tìm thấy địa điểm phù hợp. Hãy thử từ khóa khác hoặc bấm "Tất cả".</div>';
+    return;
+  }
+
+  items.forEach(function(entry){
+    var d = entry.d;
     var mk = L.marker([d.lat, d.lon], {icon: iconFor(d.loai)}).addTo(map);
-    mk.bindPopup(popupHtml(d));
+    mk.bindPopup(popupHtml(d, entry.distKm));
     markers.push(mk);
     var div = document.createElement("div");
     div.className = "item";
-    div.innerHTML = '<div><span class="badge '+badgeCls(d.loai)+'">'+esc(d.loai)+'</span><span class="t">'+esc(d.ten)+'</span></div><div class="a">'+esc(d.dia_chi)+'</div>';
-    (function(m){ div.onclick = function(){ map.setView(m.getLatLng(), 16); m.openPopup(); }; })(mk);
+    div.innerHTML =
+      '<div class="item-head"><div><span class="badge '+badgeCls(d.loai)+'">'+esc(d.loai)+'</span><span class="t">'+esc(d.ten)+'</span></div>' +
+      (entry.distKm != null ? '<span class="dist-tag">'+fmtDist(entry.distKm)+'</span>' : '') +
+      '</div><div class="a">'+esc(d.dia_chi)+'</div>';
+    div.onclick = function(){
+      if (selectedEl) selectedEl.classList.remove("selected");
+      div.classList.add("selected");
+      selectedEl = div;
+      map.setView(mk.getLatLng(), 16, { animate: true });
+      mk.openPopup();
+    };
     listEl.appendChild(div);
   });
-  document.getElementById("count").textContent = "Hi\u1ec3n th\u1ecb "+shown+"/"+DATA.length+" \u0111\u1ecba \u0111i\u1ec3m";
 }
-document.getElementById("search").addEventListener("input", render);
+
+searchEl.addEventListener("input", render);
+clearSearchEl.addEventListener("click", function(){
+  searchEl.value = "";
+  searchEl.focus();
+  render();
+});
+
 var fbtns = document.querySelectorAll("#filters button");
 fbtns.forEach(function(b){
   b.addEventListener("click", function(){
@@ -788,8 +930,48 @@ fbtns.forEach(function(b){
     render();
   });
 });
+
+document.getElementById("fitBtn").addEventListener("click", function(){
+  if (markers.length) {
+    var group = L.featureGroup(markers);
+    map.fitBounds(group.getBounds().pad(0.08));
+  } else {
+    map.setView(INIT_VIEW[0], INIT_VIEW[1]);
+  }
+});
+
+var gpsBtn = document.getElementById("gpsBtn");
+gpsBtn.addEventListener("click", function(){
+  if (!navigator.geolocation) {
+    alert("Trình duyệt không hỗ trợ định vị GPS.");
+    return;
+  }
+  gpsBtn.textContent = "⏳ Đang định vị...";
+  navigator.geolocation.getCurrentPosition(function(pos){
+    userPos = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+    if (userMarker) map.removeLayer(userMarker);
+    userMarker = L.marker([userPos.lat, userPos.lon], {
+      icon: L.divIcon({ className: "", html: '<div class="user-dot"></div>', iconSize: [16,16], iconAnchor: [8,8] })
+    }).addTo(map).bindPopup("<strong>📍 Vị trí hiện tại của bạn</strong>");
+    map.setView([userPos.lat, userPos.lon], 13, { animate: true });
+    gpsBtn.textContent = "📍 Gần tôi";
+    gpsBtn.classList.add("active");
+    render();
+  }, function(){
+    gpsBtn.textContent = "📍 Gần tôi";
+    alert("Không thể lấy vị trí GPS. Vui lòng cho phép quyền truy cập vị trí trên trình duyệt.");
+  }, { enableHighAccuracy: true, timeout: 10000 });
+});
+
+var panelEl = document.getElementById("panel");
+var toggleBtn = document.getElementById("togglePanelBtn");
+toggleBtn.addEventListener("click", function(){
+  var collapsed = panelEl.classList.toggle("collapsed");
+  toggleBtn.textContent = collapsed ? "☰ Danh sách" : "✕ Thu gọn";
+  setTimeout(function(){ map.invalidateSize(); }, 180);
+});
+
 render();
-//]]>
 
 </script>
 </body>

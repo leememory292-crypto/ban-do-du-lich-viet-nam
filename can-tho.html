@@ -1,12 +1,10 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="vi" lang="vi">
+<!DOCTYPE html>
+<html lang="vi">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Bản đồ Bản đồ du lịch Cần Thơ</title>
-<style type="text/css">
-/*<![CDATA[*/
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bản đồ du lịch Cần Thơ</title>
+<style>
 /* required styles */
 
 .leaflet-pane,
@@ -668,118 +666,261 @@ svg.leaflet-image-layer.leaflet-interactive path {
 		print-color-adjust: exact;
 		}
 	}
-html,body{margin:0;padding:0;height:100%;font-family:Arial,Helvetica,sans-serif;}
-#wrap{display:flex;height:100vh;}
-#panel{width:330px;min-width:330px;background:#fff;border-right:1px solid #ddd;display:flex;flex-direction:column;z-index:1000;}
-#panel h2{margin:0;padding:12px 14px;background:#1F6F3B;color:#fff;font-size:16px;}
-#panel .sub{padding:8px 14px;font-size:12px;color:#555;border-bottom:1px solid #eee;}
-#search{margin:10px 14px 4px;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:14px;}
-#filters{display:flex;gap:6px;padding:8px 14px;flex-wrap:wrap;}
-#filters button{flex:1;padding:7px 4px;border:1px solid #1F6F3B;background:#fff;color:#1F6F3B;border-radius:6px;font-size:13px;cursor:pointer;white-space:nowrap;}
-#filters button.active{background:#1F6F3B;color:#fff;}
-#list{flex:1;overflow-y:auto;padding:0 0 10px;}
-.item{padding:9px 14px;border-bottom:1px solid #f0f0f0;cursor:pointer;}
-.item:hover{background:#f4f9f5;}
-.item .t{font-weight:bold;font-size:14px;}
-.item .a{font-size:12px;color:#666;margin-top:2px;}
-.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;color:#fff;margin-right:6px;}
-.badge.nh{background:#e67e22;} .badge.ks{background:#2980b9;} .badge.dl{background:#27ae60;} .badge.cf{background:#8e5a2b;} .badge.xx{background:#7f8c8d;}
+
+
+:root{
+  --primary:#145c36;
+  --primary-dark:#0e4628;
+  --primary-soft:#e8f5ee;
+  --bg:#f5f8f6;
+  --surface:#ffffff;
+  --border:#d5e2da;
+  --text:#112218;
+  --muted:#475569;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;height:100%;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);}
+#wrap{display:flex;height:100vh;width:100vw;overflow:hidden;}
+#panel{width:370px;min-width:350px;background:var(--surface);border-right:1.5px solid var(--border);display:flex;flex-direction:column;z-index:1000;box-shadow:2px 0 12px rgba(0,0,0,.08);}
+.panel-header{background:linear-gradient(135deg,#0f4c2c,#196b3f);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;}
+.back-btn{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.18);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:7px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.35);white-space:nowrap;transition:background .15s;}
+.back-btn:hover{background:rgba(255,255,255,.3);}
+.panel-title{margin:0;font-size:17px;font-weight:800;line-height:1.25;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#togglePanelBtn{display:none;background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:7px 10px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.sub-bar{padding:8px 14px;font-size:13px;font-weight:600;color:var(--muted);border-bottom:1px solid #e6eee9;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f8fbf9;}
+.tool-btns{display:flex;gap:6px;}
+.tool-btn{border:1.5px solid var(--primary);background:#fff;color:var(--primary);border-radius:7px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.tool-btn:hover,.tool-btn.active{background:var(--primary);color:#fff;}
+.search-box{position:relative;margin:10px 14px 6px;}
+#search{width:100%;padding:11px 36px 11px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:15px;color:var(--text);outline:none;}
+#search:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(20,92,54,.15);}
+#clearSearch{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:none;border-radius:50%;background:#e2e8f0;color:#1e293b;font-size:16px;font-weight:700;cursor:pointer;display:none;align-items:center;justify-content:center;}
+#filters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 14px 10px;border-bottom:1px solid #e6eee9;}
+#filters button{padding:9px 4px;border:1.5px solid var(--primary);background:#fff;color:var(--primary);border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s;}
+#filters button:hover{background:var(--primary-soft);}
+#filters button.active{background:var(--primary);color:#fff;}
+#list{flex:1;overflow-y:auto;padding:4px 0 14px;}
+.item{padding:11px 14px;border-bottom:1px solid #edf2ef;cursor:pointer;transition:background .12s;}
+.item:hover{background:#f0f9f4;}
+.item.selected{background:#e4f3ea;border-left:4px solid var(--primary);padding-left:10px;}
+.item-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px;}
+.item .t{font-weight:700;font-size:15px;color:#0f291a;line-height:1.35;}
+.item .a{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.4;}
+.dist-tag{font-size:12px;font-weight:700;color:#0369a1;background:#e0f2fe;padding:2px 7px;border-radius:999px;white-space:nowrap;}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;margin-right:6px;}
+.badge.nh{background:#d97706;}
+.badge.ks{background:#1d4ed8;}
+.badge.dl{background:#15803d;}
+.badge.cf{background:#7c2d12;}
+.badge.gx{background:#b91c1c;}
+.badge.xx{background:#475569;}
 #map{flex:1;height:100vh;}
-.poi-icon{font-size:22px;text-align:center;line-height:30px;width:30px;height:30px;background:#fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.4);}
-.leaflet-popup-content{font-size:13px;line-height:1.5;min-width:230px;}
-.leaflet-popup-content h3{margin:0 0 6px;font-size:15px;}
-.btns{margin-top:8px;}
-.btns a{display:inline-block;margin:3px 6px 0 0;padding:7px 12px;border-radius:6px;text-decoration:none;font-size:13px;color:#fff;}
-.btns a.gm{background:#1a73e8;} .btns a.dir{background:#1F6F3B;} .btns a.tel{background:#e67e22;}
+.poi-icon{font-size:20px;text-align:center;line-height:32px;width:32px;height:32px;background:#fff;border:2px solid #145c36;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.35);}
+.user-dot{width:16px;height:16px;background:#2563eb;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 6px rgba(37,99,235,.28);}
+.leaflet-popup-content{font-size:14px;line-height:1.55;min-width:250px;max-width:300px;}
+.leaflet-popup-content h3{margin:0 0 6px;font-size:16px;color:#0f291a;}
+.popup-row{margin:4px 0;color:#1e293b;}
+.btns{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;}
+.btns a{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700;color:#fff;}
+.btns a.gm{background:#1a73e8;}
+.btns a.dir{background:#145c36;}
+.btns a.tel{background:#c2410c;}
+.empty-msg{padding:24px 16px;text-align:center;color:var(--muted);font-size:14px;}
 @media (max-width:760px){
   #wrap{flex-direction:column;}
-  #panel{width:100%;min-width:0;max-height:42vh;border-right:none;border-bottom:1px solid #ddd;}
-  #map{height:58vh;}
+  #panel{width:100%;min-width:0;max-height:46vh;border-right:none;border-bottom:1.5px solid var(--border);}
+  #panel.collapsed{max-height:none;height:auto;}
+  #panel.collapsed .sub-bar,
+  #panel.collapsed .search-box,
+  #panel.collapsed #filters,
+  #panel.collapsed #list{display:none;}
+  #togglePanelBtn{display:inline-block;}
+  #map{flex:1;height:54vh;}
+  #panel.collapsed + #map{height:calc(100vh - 58px);}
 }
-/*]]>*/
+
 </style>
 </head>
 <body>
 <div id="wrap">
   <div id="panel">
-    <h2>🗺️ Bản đồ du lịch Cần Thơ</h2>
-    <div class="sub" id="count"></div>
-    <input id="search" type="text" placeholder="Tìm tên, địa chỉ..." />
+    <div class="panel-header">
+      <a class="back-btn" href="index.html" title="Quay về danh sách 34 tỉnh/thành">← 34 Tỉnh</a>
+      <h2 class="panel-title">Bản đồ du lịch Cần Thơ</h2>
+      <button id="togglePanelBtn" type="button">✕ Thu gọn</button>
+    </div>
+    <div class="sub-bar">
+      <span id="count"></span>
+      <div class="tool-btns">
+        <button id="gpsBtn" class="tool-btn" type="button" title="Định vị và sắp xếp điểm gần bạn nhất">📍 Gần tôi</button>
+        <button id="fitBtn" class="tool-btn" type="button" title="Xem toàn bộ bản đồ tỉnh">🎯 Toàn tỉnh</button>
+      </div>
+    </div>
+    <div class="search-box">
+      <input id="search" type="search" autocomplete="off" placeholder="Tìm tên quán, địa chỉ (có/không dấu)..." />
+      <button id="clearSearch" type="button" title="Xóa">&times;</button>
+    </div>
     <div id="filters">
-      <button data-f="all" class="active">Tất cả</button>
-      <button data-f="Nhà hàng">🍽️ Ăn</button>
-      <button data-f="Khách sạn">🏨 Ở</button>
-      <button data-f="Cà phê">☕ Cafe</button>
-      <button data-f="Điểm du lịch">🏞️ Chơi</button>
-      <button data-f="Gọi xe">🚕 Gọi xe</button>
+      <button data-f="all" class="active" type="button">Tất cả</button>
+      <button data-f="Nhà hàng" type="button">🍽️ Ăn</button>
+      <button data-f="Khách sạn" type="button">🏨 Ở</button>
+      <button data-f="Cà phê" type="button">☕ Cafe</button>
+      <button data-f="Gọi xe" type="button">🚕 Gọi xe</button>
+      <button data-f="Điểm du lịch" type="button">🏞️ Chơi</button>
     </div>
     <div id="list"></div>
   </div>
   <div id="map"></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="text/javascript">
+<script>
 
-//<![CDATA[
 var DATA = [{"loai": "Nhà hàng", "ten": "Lẩu mắm Cần Thơ", "dia_chi": "162 Trần Ngọc Quế, phường Ninh Kiều, TP. Cần Thơ", "lat": 10.02472, "lon": 105.7682, "gio": "", "dienthoai": "", "gia": "150.000–300.000đ/nồi", "mota": "Đặc sản lẩu mắm cá linh, hải sản tôm mực, ăn kèm bông súng, bông điên điển, rau miền Tây"}, {"loai": "Nhà hàng", "ten": "Lẩu mắm Dạ Lý", "dia_chi": "89 đường 3/2, phường Hưng Lợi, TP. Cần Thơ", "lat": 10.01591, "lon": 105.76052, "gio": "", "dienthoai": "", "gia": "100.000–250.000đ/nồi", "mota": "Quán lẩu mắm lâu năm ở khu vực Ninh Kiều"}, {"loai": "Nhà hàng", "ten": "Bánh cống bà Út Lư", "dia_chi": "18 Trần Văn Hoài, phường Ninh Kiều, TP. Cần Thơ", "lat": 10.02506, "lon": 105.77368, "gio": "chiều–tối", "dienthoai": "", "gia": "10.000–30.000đ/suất", "mota": "Bánh cống tôm, đậu xanh, chấm nước mắm chua ngọt kèm rau sống"}, {"loai": "Nhà hàng", "ten": "Bánh cống Cô Út", "dia_chi": "86/38 Lý Tự Trọng, phường An Cư, TP. Cần Thơ", "lat": 10.03382, "lon": 105.78071, "gio": "chiều–tối", "dienthoai": "", "gia": "10.000–40.000đ/suất", "mota": "Quán bánh cống trong hẻm 86 (khu vực Nguyễn Trãi – Lý Tự Trọng); geocode chỉ khớp địa chỉ đường chính, cần kiểm tra lại"}, {"loai": "Nhà hàng", "ten": "Bánh cống Huê Viên", "dia_chi": "32 Đề Thám, phường An Cư, TP. Cần Thơ", "lat": 10.03366, "lon": 105.78307, "gio": "chiều–tối", "dienthoai": "", "gia": "10.000–30.000đ/suất", "mota": "Vừa bán bánh cống vừa bán bánh xèo"}, {"loai": "Nhà hàng", "ten": "Bánh xèo 7 Tới", "dia_chi": "45 Hoàng Quốc Việt, phường An Bình, TP. Cần Thơ", "lat": 10.01859, "lon": 105.74423, "gio": "", "dienthoai": "", "gia": "30.000–80.000đ/cái", "mota": "Bánh xèo vỏ vàng giòn, nhân tôm thịt, củ hũ dừa đặc trưng miền Tây"}, {"loai": "Nhà hàng", "ten": "Nem nướng Thanh Vân", "dia_chi": "17 Hòa Bình, phường An Cư, TP. Cần Thơ", "lat": 10.03236, "lon": 105.7834, "gio": "", "dienthoai": "", "gia": "30.000–50.000đ/suất", "mota": "Nem nướng Cái Răng nướng than hồng, ăn kèm bánh hỏi, rau sống, nước chấm đặc biệt"}, {"loai": "Nhà hàng", "ten": "Lẩu vịt nấu chao Thành Giao", "dia_chi": "Hẻm 1 Lý Tự Trọng, phường Ninh Kiều, TP. Cần Thơ", "lat": 10.03384, "lon": 105.77915, "gio": "", "dienthoai": "", "gia": "150.000–300.000đ/nồi", "mota": "Lẩu vịt nấu chao béo thơm, kèm khoai môn, nấm rơm, rau xanh"}, {"loai": "Nhà hàng", "ten": "Bún gỏi dà cô Hằng", "dia_chi": "13 Nguyễn Văn Hữu, phường 1 (cũ), TP. Sóc Trăng, TP. Cần Thơ", "lat": 9.60513, "lon": 105.97147, "gio": "6:00–12:00", "dienthoai": "", "gia": "20.000–42.000đ/tô", "mota": "Đặc sản bún gỏi dà Sóc Trăng: sợi bún to dai, nước lèo tương hột – me chua thanh, tôm thịt heo"}, {"loai": "Nhà hàng", "ten": "Bún gỏi dà Chánh Mập", "dia_chi": "17 Phan Chu Trinh, phường Ninh Kiều, TP. Cần Thơ", "lat": 10.0314, "lon": 105.7876, "gio": "6:00–21:00", "dienthoai": "0774808872", "gia": "40.000–50.000đ/tô", "mota": "Quán hơn 40 năm tuổi, bán bún gỏi dà và nhiều món miền Tây; geocode trả về đường Phan Bội Châu, cần kiểm tra tên đường"}, {"loai": "Nhà hàng", "ten": "Lẩu bần Phù Sa", "dia_chi": "Cồn Ấu, phường Hưng Phú, TP. Cần Thơ", "lat": 10.0241, "lon": 105.79297, "gio": "", "dienthoai": "", "gia": "", "mota": "Lẩu nấu từ trái bần chín, cá tra/basa/điêu hồng, bắp chuối, bông súng; geocode không khớp tên quán, chỉ khớp khu vực Cồn Ấu"}, {"loai": "Nhà hàng", "ten": "Pizza hủ tiếu", "dia_chi": "476/17 Lộ Vòng Cung, phường An Bình, TP. Cần Thơ", "lat": 9.99497, "lon": 105.73795, "gio": "", "dienthoai": "", "gia": "", "mota": "Hủ tiếu chiên giòn kiểu 'pizza', đặc sản lò hủ tiếu Cái Răng; quán trong hẻm, tọa độ đường chính"}, {"loai": "Nhà hàng", "ten": "Lẩu mắm Má Năm", "dia_chi": "98 Huỳnh Cương, phường An Cư, TP. Cần Thơ", "lat": 10.03743, "lon": 105.77924, "gio": "", "dienthoai": "", "gia": "", "mota": "Quán lẩu mắm miền Tây"}, {"loai": "Nhà hàng", "ten": "Quán Ăn La Cà", "dia_chi": "118 Trần Văn Khéo, phường Cái Khế, TP. Cần Thơ", "lat": 10.04661, "lon": 105.78811, "gio": "", "dienthoai": "", "gia": "", "mota": "Ốc bươu nướng tiêu xanh và các món ốc dân dã; geocode chỉ khớp địa chỉ, chưa khớp tên quán"}, {"loai": "Nhà hàng", "ten": "Bún vịt nấu tiêu Phượng", "dia_chi": "21 Cách Mạng Tháng Tám, phường 1 (cũ), TP. Sóc Trăng, TP. Cần Thơ", "lat": 9.60364, "lon": 105.97328, "gio": "", "dienthoai": "", "gia": "15.000–25.000đ/tô", "mota": "Bún vịt nấu tiêu xanh, nước dùng xương và nước dừa — món sáng quen thuộc của người Sóc Trăng"}, {"loai": "Khách sạn", "ten": "Vinpearl Cần Thơ", "dia_chi": "209 đường 30/4, phường Ninh Kiều, TP. Cần Thơ", "lat": 10.01594, "lon": 105.76447, "gio": "", "dienthoai": "0292 3761 888", "gia": "~1.730.000đ/đêm", "mota": "Khách sạn 5 sao trung tâm, bể bơi ngoài trời, spa, nhà hàng buffet sáng; geocode chỉ khớp địa chỉ"}, {"loai": "Khách sạn", "ten": "Sheraton Cần Thơ", "dia_chi": "209 đường 30/4, phường Ninh Kiều, TP. Cần Thơ", "lat": 10.02427, "lon": 105.77443, "gio": "", "dienthoai": "", "gia": "", "mota": "Khách sạn 5 sao, bể bơi view thành phố, spa, gym"}, {"loai": "Khách sạn", "ten": "Wink Cần Thơ Centre", "dia_chi": "Khu vực bến Ninh Kiều, TP. Cần Thơ", "lat": 10.02374, "lon": 105.77339, "gio": "", "dienthoai": "", "gia": "", "mota": "Khách sạn hiện đại mô hình 24h stay (Hyatt), gần bến Ninh Kiều; geocode không khớp tên, cần kiểm tra"}, {"loai": "Khách sạn", "ten": "Vạn Phát Riverside", "dia_chi": "2 Nguyễn Văn Cừ, phường Cái Khế, TP. Cần Thơ", "lat": 10.06124, "lon": 105.78321, "gio": "", "dienthoai": "", "gia": "", "mota": "Khách sạn ven sông, có du thuyền riêng, hồ bơi, spa"}, {"loai": "Khách sạn", "ten": "Khách sạn Mekong Cần Thơ", "dia_chi": "6 Ngô Hữu Hạnh, phường Ninh Kiều, TP. Cần Thơ", "lat": 10.03684, "lon": 105.78613, "gio": "", "dienthoai": "0292 3688 768", "gia": "~416.000đ/đêm", "mota": "Khách sạn gần bến Ninh Kiều, có dịch vụ đưa đón sân bay"}, {"loai": "Khách sạn", "ten": "The Iris Signature Hotel and Spa", "dia_chi": "224 đường 30/4, phường Ninh Kiều, TP. Cần Thơ", "lat": 10.02671, "lon": 105.7763, "gio": "", "dienthoai": "", "gia": "", "mota": "Khách sạn trung tâm, hồ bơi view, spa"}, {"loai": "Khách sạn", "ten": "Apple Hotel", "dia_chi": "431 đường 30/4, phường Hưng Lợi, TP. Cần Thơ", "lat": 10.0149, "lon": 105.76339, "gio": "", "dienthoai": "", "gia": "", "mota": "Khách sạn trung tâm, hồ bơi, gym, đưa đón sân bay"}, {"loai": "Khách sạn", "ten": "Saigon Cantho Hotel", "dia_chi": "55 Phan Đình Phùng, phường Ninh Kiều, TP. Cần Thơ", "lat": 10.03041, "lon": 105.78659, "gio": "", "dienthoai": "", "gia": "", "mota": "Khách sạn gần khu vực bến Ninh Kiều; geocode khớp địa chỉ lân cận trên đường Phan Đình Phùng, cần kiểm tra số nhà"}, {"loai": "Khách sạn", "ten": "SOJO Hotel Hậu Giang", "dia_chi": "16A Nguyễn Công Trứ, phường Vị Thanh, TP. Cần Thơ", "lat": 9.77917, "lon": 105.4669, "gio": "", "dienthoai": "0293 398 5555", "gia": "", "mota": "114 phòng, tòa nhà cao nhất khu vực Vị Thanh cũ, phong cách SOJO hiện đại kết hợp dấu ấn miền sông nước"}, {"loai": "Khách sạn", "ten": "Khách sạn Hậu Giang", "dia_chi": "18 Hải Thượng Lãn Ông, phường Vị Thanh, TP. Cần Thơ", "lat": 9.78185, "lon": 105.46912, "gio": "", "dienthoai": "0293 3581 806", "gia": "~630.000đ/đêm", "mota": "Khách sạn 3 sao, 50 phòng tiện nghi hiện đại"}, {"loai": "Khách sạn", "ten": "New Hotel Sóc Trăng", "dia_chi": "3A Trần Quốc Toản, phường Sóc Trăng, TP. Cần Thơ", "lat": 9.61885, "lon": 105.96455, "gio": "", "dienthoai": "0299 6567 136", "gia": "", "mota": "Khách sạn được đánh giá cao tại trung tâm khu vực Sóc Trăng cũ"}, {"loai": "Khách sạn", "ten": "Khách sạn Quê Hương", "dia_chi": "128 Nguyễn Trung Trực, phường 2 (cũ), TP. Sóc Trăng, TP. Cần Thơ", "lat": 9.60118, "lon": 105.97079, "gio": "", "dienthoai": "", "gia": "", "mota": "Khách sạn trên trục đường lớn, bãi đậu xe rộng, gần QL1A; geocode chỉ khớp địa chỉ, chưa khớp tên"}, {"loai": "Cà phê", "ten": "Ẩm thực Sông Thơ", "dia_chi": "3 Lê Lợi, phường Cái Khế, TP. Cần Thơ", "lat": 10.04557, "lon": 105.78956, "gio": "", "dienthoai": "", "gia": "25.000–40.000đ", "mota": "Cà phê trên cây kiểu tổ chim bằng tre nứa, view sông Hậu, điểm check-in nổi tiếng"}, {"loai": "Cà phê", "ten": "Tiệm Cà phê Gió Sông", "dia_chi": "67A Tầm Vu, TP. Cần Thơ", "lat": 10.00778, "lon": 105.76496, "gio": "", "dienthoai": "", "gia": "", "mota": "Quán view sông, không gian mở, ngắm hoàng hôn; geocode trả về 143C Tầm Vu, khác số nhà nguồn"}, {"loai": "Cà phê", "ten": "Victoria Garden Cafe", "dia_chi": "Đường Sông Hậu, phường Cái Khế, TP. Cần Thơ", "lat": 10.0403, "lon": 105.79347, "gio": "", "dienthoai": "", "gia": "", "mota": "Quán trong khuôn viên xanh cạnh sông Hậu, phong cách resort; geocode khớp khu vực khách sạn Victoria"}, {"loai": "Cà phê", "ten": "Highlands Coffee Bến Ninh Kiều", "dia_chi": "1 Hòa Bình, phường Ninh Kiều, TP. Cần Thơ", "lat": 10.03418, "lon": 105.78542, "gio": "", "dienthoai": "", "gia": "", "mota": "View sông Hậu, ngay trung tâm khu vực bến Ninh Kiều"}, {"loai": "Cà phê", "ten": "Sao Hôm", "dia_chi": "Đường Hai Bà Trưng, phường Ninh Kiều, TP. Cần Thơ", "lat": 10.03149, "lon": 105.78817, "gio": "", "dienthoai": "", "gia": "", "mota": "Kiến trúc Pháp cổ điển, view sông Hậu, cà phê phin truyền thống"}, {"loai": "Cà phê", "ten": "Tiệm Cà phê Khoảng Lặng", "dia_chi": "Phường Hưng Lợi, TP. Cần Thơ", "lat": 10.01305, "lon": 105.76331, "gio": "", "dienthoai": "", "gia": "", "mota": "Phong cách vintage, yên tĩnh; geocode chỉ khớp 'Tiệm Cà Phê' chung chung tại hẻm 17 Trần Hoàng Na"}, {"loai": "Cà phê", "ten": "Le Grand Cafe", "dia_chi": "Phường Cái Khế, TP. Cần Thơ", "lat": 10.04629, "lon": 105.78893, "gio": "", "dienthoai": "", "gia": "", "mota": "Không gian sang trọng, trà trái cây; geocode chỉ khớp 'Cafe' chung chung trên đường Lê Lợi"}, {"loai": "Cà phê", "ten": "Chill By Coffee", "dia_chi": "49 đường 3/2, phường Ninh Kiều, TP. Cần Thơ", "lat": 10.02436, "lon": 105.76705, "gio": "", "dienthoai": "", "gia": "15.000–35.000đ", "mota": "Tone cam–trắng, sân vườn, điểm check-in của giới trẻ; geocode khớp quán khác tại 51 đường 3/2"}, {"loai": "Điểm du lịch", "ten": "Chợ nổi Cái Răng", "dia_chi": "Đường Lộ Vòng Cung, phường An Bình, TP. Cần Thơ", "lat": 10.00581, "lon": 105.7455, "gio": "5:00–9:00", "dienthoai": "", "gia": "", "mota": "Chợ nổi lớn nhất miền Tây, biểu tượng du lịch sông nước Cần Thơ; nên đi từ sáng sớm"}, {"loai": "Điểm du lịch", "ten": "Bến Ninh Kiều", "dia_chi": "Đường Hai Bà Trưng, phường Ninh Kiều, TP. Cần Thơ", "lat": 10.03561, "lon": 105.7896, "gio": "", "dienthoai": "", "gia": "", "mota": "Biểu tượng TP. Cần Thơ, dạo bộ ngắm sông Hậu, gần chợ đêm Ninh Kiều"}, {"loai": "Điểm du lịch", "ten": "Nhà cổ Bình Thủy", "dia_chi": "142 Bùi Hữu Nghĩa, phường Bình Thủy, TP. Cần Thơ", "lat": 10.06709, "lon": 105.74979, "gio": "", "dienthoai": "", "gia": "", "mota": "Nhà cổ hơn 100 năm tuổi, kiến trúc giao thoa Đông–Tây"}, {"loai": "Điểm du lịch", "ten": "Chợ nổi Ngã Năm", "dia_chi": "Phường 1, thị xã Ngã Năm (cũ), TP. Cần Thơ", "lat": 9.56556, "lon": 105.59661, "gio": "sáng sớm", "dienthoai": "", "gia": "", "mota": "Chợ nổi tại giao điểm của 5 nhánh sông; tọa độ nằm ngoài bounds lat_min 9.6 — đề xuất mở rộng bounds"}, {"loai": "Điểm du lịch", "ten": "Chùa Dơi", "dia_chi": "Phường 3 (cũ), TP. Sóc Trăng, TP. Cần Thơ", "lat": 9.5773, "lon": 105.97291, "gio": "", "dienthoai": "", "gia": "", "mota": "Chùa Khmer (Mã Tộc) nơi sinh sống của hàng nghìn con dơi; tọa độ nằm ngoài bounds lat_min 9.6 — đề xuất mở rộng bounds"}, {"loai": "Điểm du lịch", "ten": "Cồn Sơn", "dia_chi": "Phường Bình Thủy, TP. Cần Thơ", "lat": 10.07957, "lon": 105.74356, "gio": "", "dienthoai": "", "gia": "", "mota": "Du lịch cộng đồng đặc sắc: bè cá, làm bánh dân gian, vườn trái cây, cá lóc bay"}, {"loai": "Điểm du lịch", "ten": "Làng du lịch Mỹ Khánh", "dia_chi": "335 Lộ Vòng Cung, xã Mỹ Khánh, TP. Cần Thơ", "lat": 9.9912, "lon": 105.70609, "gio": "", "dienthoai": "", "gia": "", "mota": "Miền Tây thu nhỏ: vườn trái cây, đua heo, tát mương bắt cá"}, {"loai": "Điểm du lịch", "ten": "Chùa Chén Kiểu", "dia_chi": "QL1A, xã Đại Tâm, TP. Cần Thơ", "lat": 9.53831, "lon": 105.92119, "gio": "", "dienthoai": "", "gia": "", "mota": "Chùa Khmer (Sà Lôn) với kiến trúc ghép mảnh chén dĩa sứ độc đáo; tọa độ nằm ngoài bounds lat_min 9.6 — đề xuất mở rộng bounds"}, {"loai": "Điểm du lịch", "ten": "Chùa Som Rong", "dia_chi": "Phường Sóc Trăng, TP. Cần Thơ", "lat": 9.62336, "lon": 105.98174, "gio": "", "dienthoai": "", "gia": "", "mota": "Chùa Khmer cổ với kiến trúc đặc sắc của người Khmer Sóc Trăng"}, {"loai": "Điểm du lịch", "ten": "Khu bảo tồn thiên nhiên Lung Ngọc Hoàng", "dia_chi": "Xã Tân Long, TP. Cần Thơ", "lat": 9.87087, "lon": 105.77358, "gio": "", "dienthoai": "", "gia": "", "mota": "Rừng tràm ngập nước, ngồi tắc ráng lướt bèo, ngắm hàng nghìn chim cò; geocode chỉ khớp khu vực xã Tân Long, cần xác minh cổng khu bảo tồn"}, {"loai": "Điểm du lịch", "ten": "Chợ nổi Ngã Bảy", "dia_chi": "Phường Ngã Bảy, TP. Cần Thơ", "lat": 9.80857, "lon": 105.82453, "gio": "sáng sớm", "dienthoai": "", "gia": "", "mota": "Một trong những chợ nổi lớn của miền Tây; geocode khớp trung tâm TP. Ngã Bảy, chợ nổi nằm trên sông"}, {"loai": "Điểm du lịch", "ten": "Chợ đêm Tây Đô", "dia_chi": "Đường Võ Văn Tần, phường Ninh Kiều, TP. Cần Thơ", "lat": 10.03208, "lon": 105.78716, "gio": "buổi tối", "dienthoai": "", "gia": "", "mota": "Chợ đêm ăn uống, mua sắm gần bến Ninh Kiều"}, {"loai": "Điểm du lịch", "ten": "Chùa Đất Sét", "dia_chi": "286 Tôn Đức Thắng, phường Sóc Trăng, TP. Cần Thơ", "lat": 9.63156, "lon": 105.98806, "gio": "", "dienthoai": "", "gia": "", "mota": "Chùa Bửu Sơn Tự nổi tiếng với các công trình và cây nến khổng lồ bằng đất sét"}, {"loai": "Điểm du lịch", "ten": "Vườn cò Tân Long", "dia_chi": "QL42, xã Long Bình, thị xã Ngã Năm (cũ), TP. Cần Thơ", "lat": 9.53929, "lon": 105.64435, "gio": "", "dienthoai": "", "gia": "", "mota": "Sân chim tự nhiên với hệ sinh thái chim đa dạng; tọa độ nằm ngoài bounds lat_min 9.6 — đề xuất mở rộng bounds"}, {"loai": "Gọi xe", "ten": "Taxi Mai Linh Cần Thơ", "dia_chi": "337 Nguyễn Văn Linh, phường An Khánh, TP. Cần Thơ", "lat": 10.03355, "lon": 105.7484, "gio": "24/7", "dienthoai": "1055 / 0292 3656 565", "gia": "", "mota": "Hãng taxi hệ thống toàn quốc, có đón khách tại sân bay Cần Thơ"}, {"loai": "Gọi xe", "ten": "Xanh SM Cần Thơ", "dia_chi": "Khu vực sân bay Cần Thơ, TP. Cần Thơ", "lat": 10.09149, "lon": 105.72601, "gio": "24/7", "dienthoai": "1555", "gia": "", "mota": "Taxi điện, đặt qua tổng đài 1555 hoặc app; có điểm đón đã xác nhận tại sân bay Cần Thơ; tọa độ là khu vực sân bay"}, {"loai": "Gọi xe", "ten": "Taxi Vinasun Cần Thơ", "dia_chi": "Phường An Thới, TP. Cần Thơ", "lat": 10.05662, "lon": 105.76886, "gio": "24/7", "dienthoai": "0292 3827 2727", "gia": "", "mota": "Mạng lưới phủ toàn quốc, xe hiện đại; geocode chỉ khớp cấp phường An Thới"}, {"loai": "Gọi xe", "ten": "Mô Tô Gia Bảo (thuê xe máy)", "dia_chi": "75/19 Võ Trường Toản, phường An Hòa, TP. Cần Thơ", "lat": 10.0485, "lon": 105.76566, "gio": "7:00–22:00", "dienthoai": "0899 928 982", "gia": "từ 100.000đ/ngày", "mota": "Cho thuê xe máy các loại, giao xe tận nơi miễn phí, thủ tục đơn giản"}];
-var map = L.map("map").setView([9.85, 105.7], 9.0);
-var gStreet = L.tileLayer("https://{s}.google.com/vt/lyrs=m&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
+var INIT_VIEW = [[9.85, 105.7], 9.0];
+var PROVINCE_SLUG = "can-tho";
+var PROVINCE_NAME = "Cần Thơ";
+
+try {
+  var recent = JSON.parse(localStorage.getItem("vn_travel_recent") || "[]");
+  recent = recent.filter(function(x){ return x.slug !== PROVINCE_SLUG; });
+  recent.unshift({ slug: PROVINCE_SLUG, name: PROVINCE_NAME });
+  if (recent.length > 5) recent = recent.slice(0, 5);
+  localStorage.setItem("vn_travel_recent", JSON.stringify(recent));
+} catch (e) {}
+
+var map = L.map("map").setView(INIT_VIEW[0], INIT_VIEW[1]);
 var gHybrid = L.tileLayer("https://{s}.google.com/vt/lyrs=y&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
+var gStreet = L.tileLayer("https://{s}.google.com/vt/lyrs=m&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
 var gTerrain = L.tileLayer("https://{s}.google.com/vt/lyrs=p&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
 var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"OpenStreetMap"});
 var gTraffic = L.tileLayer("https://{s}.google.com/vt/lyrs=h,traffic&hl=vi&x={x}&y={y}&z={z}",{maxZoom:20,subdomains:["mt0","mt1","mt2","mt3"],attribution:"Google Maps"});
+
 gHybrid.addTo(map);
 gTraffic.addTo(map);
-var ICONS = {"Nhà hàng": "🍽️", "Khách sạn": "🏨", "Cà phê": "☕", "Điểm du lịch": "🏞️", "Gọi xe": "🚕"};
-var BADGES = {"Nhà hàng": "nh", "Khách sạn": "ks", "Cà phê": "cf", "Điểm du lịch": "dl", "Gọi xe": "gx"};
+
+L.control.layers(
+  {
+    "🛰️ Vệ tinh + Tên đường": gHybrid,
+    "🗺️ Bản đồ đường": gStreet,
+    "⛰️ Địa hình": gTerrain,
+    "🌍 OpenStreetMap": osm
+  },
+  {
+    "🚦 Giao thông trực tiếp": gTraffic
+  },
+  { position: "topright", collapsed: true }
+).addTo(map);
+
+var ICONS = {"Nhà hàng": "🍽️", "Khách sạn": "🏨", "Cà phê": "☕", "Gọi xe": "🚕", "Điểm du lịch": "🏞️"};
+var BADGES = {"Nhà hàng": "nh", "Khách sạn": "ks", "Cà phê": "cf", "Gọi xe": "gx", "Điểm du lịch": "dl"};
+
+function stripVN(s){
+  return String(s == null ? "" : s)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase();
+}
 function iconFor(loai){
-  var e = ICONS[loai] || "\uD83D\uDCCD";
-  return L.divIcon({className:"", html:'<div class="poi-icon">'+e+'</div>', iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-14]});
+  var e = ICONS[loai] || "📍";
+  return L.divIcon({className:"", html:'<div class="poi-icon">'+e+'</div>', iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-15]});
 }
-function badgeCls(loai){
-  return BADGES[loai] || "xx";
+function badgeCls(loai){ return BADGES[loai] || "xx"; }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function haversineKm(lat1, lon1, lat2, lon2){
+  var R = 6371, dLat = (lat2-lat1)*Math.PI/180, dLon = (lon2-lon1)*Math.PI/180;
+  var a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
 }
-function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
-function popupHtml(d){
+function fmtDist(km){
+  if (km == null) return "";
+  return km < 1 ? Math.round(km * 1000) + " m" : km.toFixed(1) + " km";
+}
+
+var userPos = null;
+var userMarker = null;
+
+function popupHtml(d, distKm){
   var h = '<h3>'+esc(d.ten)+'</h3>';
-  h += '<div><span class="badge '+badgeCls(d.loai)+'">'+esc(d.loai)+'</span></div>';
-  h += '<div>\uD83D\uDCCD '+esc(d.dia_chi)+'</div>';
-  if(d.gio) h += '<div>\uD83D\uDD50 '+esc(d.gio)+'</div>';
-  if(d.dienthoai) h += '<div>\uD83D\uDCDE <a href="tel:'+esc(d.dienthoai.replace(/[ .]/g,""))+'">'+esc(d.dienthoai)+'</a></div>';
-  if(d.gia) h += '<div>\uD83D\uDCB0 '+esc(d.gia)+'</div>';
-  if(d.mota) h += '<div style="margin-top:4px;color:#444;">'+esc(d.mota)+'</div>';
+  h += '<div class="popup-row"><span class="badge '+badgeCls(d.loai)+'">'+esc(d.loai)+'</span>';
+  if (distKm != null) h += '<span class="dist-tag">Cách bạn '+fmtDist(distKm)+'</span>';
+  h += '</div>';
+  h += '<div class="popup-row">📍 '+esc(d.dia_chi)+'</div>';
+  if(d.gio) h += '<div class="popup-row">🕐 '+esc(d.gio)+'</div>';
+  if(d.dienthoai) h += '<div class="popup-row">📞 <a href="tel:'+esc(d.dienthoai.replace(/[ .]/g,""))+'">'+esc(d.dienthoai)+'</a></div>';
+  if(d.gia) h += '<div class="popup-row">💰 '+esc(d.gia)+'</div>';
+  if(d.mota) h += '<div class="popup-row" style="margin-top:6px;color:#334155;">'+esc(d.mota)+'</div>';
   h += '<div class="btns">';
-  h += '<a class="gm" target="_blank" href="https://www.google.com/maps/search/?api=1&query='+d.lat+','+d.lon+'">M\u1edf tr\u00ean Google Maps</a>';
-  h += '<a class="dir" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination='+d.lat+','+d.lon+'">D\u1eabn \u0111\u01b0\u1eddng t\u1edbi \u0111\u00e2y</a>';
-  if(d.dienthoai) h += '<a class="tel" href="tel:'+esc(d.dienthoai.replace(/[ .]/g,""))+'">G\u1ecdi \u0111i\u1ec7n</a>';
+  h += '<a class="gm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+d.lat+','+d.lon+'">Google Maps</a>';
+  h += '<a class="dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+d.lat+','+d.lon+'">Chỉ đường</a>';
+  if(d.dienthoai) h += '<a class="tel" href="tel:'+esc(d.dienthoai.replace(/[ .]/g,""))+'">Gọi điện</a>';
   h += '</div>';
   return h;
 }
+
 var markers = [];
 var listEl = document.getElementById("list");
+var searchEl = document.getElementById("search");
+var clearSearchEl = document.getElementById("clearSearch");
 var curFilter = "all";
+var selectedEl = null;
+
 function render(){
   listEl.innerHTML = "";
   markers.forEach(function(m){ map.removeLayer(m); });
   markers = [];
-  var q = document.getElementById("search").value.toLowerCase();
-  var shown = 0;
-  DATA.forEach(function(d, i){
+  var q = stripVN(searchEl.value.trim());
+  clearSearchEl.style.display = q ? "flex" : "none";
+
+  var items = [];
+  DATA.forEach(function(d){
     if(curFilter !== "all" && d.loai !== curFilter) return;
-    if(q && (d.ten+" "+d.dia_chi+" "+d.mota).toLowerCase().indexOf(q) < 0) return;
-    shown++;
+    if(q && stripVN(d.ten + " " + d.dia_chi + " " + d.mota + " " + d.loai).indexOf(q) < 0) return;
+    var distKm = userPos ? haversineKm(userPos.lat, userPos.lon, d.lat, d.lon) : null;
+    items.push({ d: d, distKm: distKm });
+  });
+
+  if (userPos) {
+    items.sort(function(a, b){ return a.distKm - b.distKm; });
+  }
+
+  document.getElementById("count").textContent = "Hiển thị " + items.length + "/" + DATA.length + " điểm" + (userPos ? " (gần nhất)" : "");
+
+  if (!items.length) {
+    listEl.innerHTML = '<div class="empty-msg">Không tìm thấy địa điểm phù hợp. Hãy thử từ khóa khác hoặc bấm "Tất cả".</div>';
+    return;
+  }
+
+  items.forEach(function(entry){
+    var d = entry.d;
     var mk = L.marker([d.lat, d.lon], {icon: iconFor(d.loai)}).addTo(map);
-    mk.bindPopup(popupHtml(d));
+    mk.bindPopup(popupHtml(d, entry.distKm));
     markers.push(mk);
     var div = document.createElement("div");
     div.className = "item";
-    div.innerHTML = '<div><span class="badge '+badgeCls(d.loai)+'">'+esc(d.loai)+'</span><span class="t">'+esc(d.ten)+'</span></div><div class="a">'+esc(d.dia_chi)+'</div>';
-    (function(m){ div.onclick = function(){ map.setView(m.getLatLng(), 16); m.openPopup(); }; })(mk);
+    div.innerHTML =
+      '<div class="item-head"><div><span class="badge '+badgeCls(d.loai)+'">'+esc(d.loai)+'</span><span class="t">'+esc(d.ten)+'</span></div>' +
+      (entry.distKm != null ? '<span class="dist-tag">'+fmtDist(entry.distKm)+'</span>' : '') +
+      '</div><div class="a">'+esc(d.dia_chi)+'</div>';
+    div.onclick = function(){
+      if (selectedEl) selectedEl.classList.remove("selected");
+      div.classList.add("selected");
+      selectedEl = div;
+      map.setView(mk.getLatLng(), 16, { animate: true });
+      mk.openPopup();
+    };
     listEl.appendChild(div);
   });
-  document.getElementById("count").textContent = "Hi\u1ec3n th\u1ecb "+shown+"/"+DATA.length+" \u0111\u1ecba \u0111i\u1ec3m";
 }
-document.getElementById("search").addEventListener("input", render);
+
+searchEl.addEventListener("input", render);
+clearSearchEl.addEventListener("click", function(){
+  searchEl.value = "";
+  searchEl.focus();
+  render();
+});
+
 var fbtns = document.querySelectorAll("#filters button");
 fbtns.forEach(function(b){
   b.addEventListener("click", function(){
@@ -789,8 +930,48 @@ fbtns.forEach(function(b){
     render();
   });
 });
+
+document.getElementById("fitBtn").addEventListener("click", function(){
+  if (markers.length) {
+    var group = L.featureGroup(markers);
+    map.fitBounds(group.getBounds().pad(0.08));
+  } else {
+    map.setView(INIT_VIEW[0], INIT_VIEW[1]);
+  }
+});
+
+var gpsBtn = document.getElementById("gpsBtn");
+gpsBtn.addEventListener("click", function(){
+  if (!navigator.geolocation) {
+    alert("Trình duyệt không hỗ trợ định vị GPS.");
+    return;
+  }
+  gpsBtn.textContent = "⏳ Đang định vị...";
+  navigator.geolocation.getCurrentPosition(function(pos){
+    userPos = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+    if (userMarker) map.removeLayer(userMarker);
+    userMarker = L.marker([userPos.lat, userPos.lon], {
+      icon: L.divIcon({ className: "", html: '<div class="user-dot"></div>', iconSize: [16,16], iconAnchor: [8,8] })
+    }).addTo(map).bindPopup("<strong>📍 Vị trí hiện tại của bạn</strong>");
+    map.setView([userPos.lat, userPos.lon], 13, { animate: true });
+    gpsBtn.textContent = "📍 Gần tôi";
+    gpsBtn.classList.add("active");
+    render();
+  }, function(){
+    gpsBtn.textContent = "📍 Gần tôi";
+    alert("Không thể lấy vị trí GPS. Vui lòng cho phép quyền truy cập vị trí trên trình duyệt.");
+  }, { enableHighAccuracy: true, timeout: 10000 });
+});
+
+var panelEl = document.getElementById("panel");
+var toggleBtn = document.getElementById("togglePanelBtn");
+toggleBtn.addEventListener("click", function(){
+  var collapsed = panelEl.classList.toggle("collapsed");
+  toggleBtn.textContent = collapsed ? "☰ Danh sách" : "✕ Thu gọn";
+  setTimeout(function(){ map.invalidateSize(); }, 180);
+});
+
 render();
-//]]>
 
 </script>
 </body>
